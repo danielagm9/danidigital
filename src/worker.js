@@ -11,6 +11,7 @@ export default {
     try {
       if (url.pathname === '/api/checkout' && req.method === 'POST') return await checkout(req, env, url);
       if (url.pathname === '/api/stripe-webhook' && req.method === 'POST') return await webhook(req, env);
+      if (url.pathname === '/api/estado') return json({ servidor: 'ok', stripe: !!env.STRIPE_SECRET_KEY, stripe_teste: String(env.STRIPE_SECRET_KEY || '').startsWith('sk_test_'), webhook: !!env.STRIPE_WEBHOOK_SECRET, supabase: !!env.SUPABASE_SERVICE_KEY });
       if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
       return env.ASSETS.fetch(req);
     } catch (e) {
