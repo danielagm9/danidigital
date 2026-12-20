@@ -253,12 +253,7 @@ async function sala(user) {
   const isAdmin = adminSet.has(user.id);
   if (!prof) return askName(root, user, () => sala(user));
 
-  const sub = (subs || [])[0];
-  let status = isAdmin && !sub ? 'Entras como administradora' : '';
-  if (sub) status = sub.cancel_at_period_end ? `Termina a ${fmtDate(sub.current_period_end)}` : `${sub.plan === 'anual' ? 'Anual' : 'Mensal'} · renova a ${fmtDate(sub.current_period_end)}`;
   root.innerHTML = `
-    <div class="substat"><span>${esc(status)}</span>${sub ? '<button type="button" id="sgo">Gerir subscrição</button>' : ''}</div>
-    <div class="subpanel" id="spanel" hidden></div>
     <div class="chans" role="tablist">${CHANS.map(([k, n]) => `<button type="button" role="tab" data-ch="${k}">${n}</button>`).join('')}</div>
     <div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div><div id="cbox"></div></div>
     <p class="rules">Regras: respeito acima de tudo, sem publicidade nem spam, sem partilhar dados pessoais de ninguém. Mensagens que não cumpram são apagadas. Usa "Denunciar" se vires algo que não devia estar aqui.</p>`;
@@ -267,20 +262,6 @@ async function sala(user) {
   const hd = $('header.top'), chans = $('.chans');
   const fit = () => { chans.style.top = Math.round(hd ? hd.getBoundingClientRect().height : 66) + 'px'; };
   fit(); addEventListener('resize', fit);
-
-  // gerir subscrição
-  $('#sgo')?.addEventListener('click', () => {
-    const p = $('#spanel'); p.hidden = !p.hidden; if (p.hidden) return;
-    p.innerHTML = sub.cancel_at_period_end
-      ? `<b>A tua subscrição termina a ${fmtDate(sub.current_period_end)}.</b><div>Se mudares de ideias, podes continuar sem perder nada.</div><button class="btn p" type="button" id="sres">Continuar no Clube</button>`
-      : `<b>Cancelar a subscrição</b><div>Manténs o acesso até ${fmtDate(sub.current_period_end)} e não voltas a ser cobrado. Se aderiste há menos de 14 dias e queres desistir com reembolso dos dias não usados, escreve para o email indicado nos <a href="/termos/">Termos</a>.</div><button class="btn" type="button" id="scan">Cancelar no fim do período</button>`;
-    $('#sres')?.addEventListener('click', () => changeSub('/api/clube/retomar'));
-    $('#scan')?.addEventListener('click', () => { if (confirm('Cancelar a subscrição? Manténs o acesso até ao fim do período pago.')) changeSub('/api/clube/cancelar'); });
-  });
-  async function changeSub(path) {
-    const r = await api(path);
-    if (r.ok) location.reload(); else alert('Não foi possível alterar a subscrição. Tenta de novo.');
-  }
 
   // ---- estado do chat ----
   const names = new Map([[user.id, prof.display_name]]);
@@ -513,7 +494,9 @@ async function conta(user) {
     return `<a class="mine" href="/ler/?p=${esc(p.slug)}"><div class="mt"><b>${esc(p.title)}</b><span>${label}</span></div><div class="pbar"><i style="width:${pc}%"></i></div><span class="go">${pc > 0 && pc < 100 ? 'Continuar' : 'Abrir'}</span></a>`;
   }).join('') : '<p class="note">Ainda não tens guias. <a href="/produtos/">Ver os produtos</a></p>';
   const club = active
-    ? `<p>${sub.cancel_at_period_end ? `A tua subscrição termina a ${fmtDate(sub.current_period_end)}.` : `Plano ${sub.plan === 'anual' ? 'anual' : 'mensal'} ativo. Renova a ${fmtDate(sub.current_period_end)}.`}</p><a class="btn p" href="/clube/sala/">Entrar na sala</a>`
+    ? `<p>${sub.cancel_at_period_end ? `A tua subscrição está cancelada. Tens acesso até ${fmtDate(sub.current_period_end)} e não voltas a ser cobrado.` : `Plano ${sub.plan === 'anual' ? 'anual' : 'mensal'} ativo. Renova a ${fmtDate(sub.current_period_end)}.`}</p>
+      <div class="acts"><a class="btn p" href="/clube/sala/">Entrar na sala</a><button class="btn" type="button" id="sgo">Gerir subscrição</button></div>
+      <div class="subpanel" id="spanel" hidden></div>`
     : `<p>Ainda não fazes parte do Clube.</p><a class="btn" href="/clube/">Conhecer o Clube</a>`;
   root.innerHTML = `
     <div class="ey">A minha conta</div><h1 style="margin-top:8px">Olá, <span class="it">${esc(hello)}</span></h1>
@@ -527,6 +510,15 @@ async function conta(user) {
     <section class="csec danger"><h2>Eliminar conta</h2><p class="note">Apagamos a tua conta, o acesso aos guias e as tuas mensagens no Clube. Se tiveres subscrição, termina já e não voltas a ser cobrado. Não dá para desfazer.</p><button class="btn" type="button" id="delgo">Quero eliminar a minha conta</button><div id="delbox" hidden><label for="delc">Escreve ELIMINAR para confirmar</label><input id="delc" autocomplete="off"><button class="btn del" type="button" id="deldo">Eliminar para sempre</button><div id="dmsg" class="msg" role="status"></div></div></section>`;
 
   $('#out').onclick = async () => { await sb.auth.signOut(); location.href = '/'; };
+  $('#sgo')?.addEventListener('click', () => {
+    const p = $('#spanel'); p.hidden = !p.hidden; if (p.hidden) return;
+    p.innerHTML = sub.cancel_at_period_end
+      ? `<b>Mudaste de ideias?</b><div>Podes continuar no Clube sem perder nada. A próxima cobrança volta a ser a ${fmtDate(sub.current_period_end)}.</div><button class="btn p" type="button" id="sres">Continuar no Clube</button>`
+      : `<b>Cancelar a subscrição</b><div>Manténs o acesso até ${fmtDate(sub.current_period_end)} e não voltas a ser cobrado. Se aderiste há menos de 14 dias e queres desistir com reembolso dos dias não usados, escreve para o email indicado nos <a href="/termos/">Termos</a>.</div><button class="btn" type="button" id="scan">Cancelar no fim do período</button>`;
+    const change = async (path) => { const r = await api(path); if (r.ok) location.reload(); else alert('Não foi possível alterar a subscrição. Tenta de novo.'); };
+    $('#sres')?.addEventListener('click', () => change('/api/clube/retomar'));
+    $('#scan')?.addEventListener('click', () => { if (confirm('Cancelar a subscrição? Manténs o acesso até ao fim do período pago.')) change('/api/clube/cancelar'); });
+  });
   $('#pname').addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = $('#dname').value.trim(), m = $('#pmsg');
