@@ -148,7 +148,33 @@ async function reader(user) {
   hs.forEach((h, i) => { h.id = 's' + i; });
   $('#toc').innerHTML = hs.map((h, i) => `<a href="#s${i}">${i + 1}. ${esc(h.textContent)}</a>`).join('');
   if (!hs.length) $('#toc').remove();
-  $$('#ct pre').forEach((pre) => { const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Copiar'; b.style.marginTop = '8px'; b.onclick = () => navigator.clipboard?.writeText(pre.textContent).then(() => { b.textContent = 'Copiado'; }); pre.after(b); });
+  $$('#ct pre, #ct .g-mini-p, #ct .g-prompt').forEach((pre) => { const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Copiar'; b.style.marginTop = '8px'; b.onclick = () => navigator.clipboard?.writeText(pre.textContent).then(() => { b.textContent = 'Copiado'; }); pre.after(b); });
+}
+
+
+// ---------- administração (só a Dani) ----------
+function admin(user) {
+  const up = $('#up'); if (!up) return;
+  const msg = $('#amsg'), list = $('#alist');
+  const show = (t, ok) => { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.textContent = t; };
+  if (!user) { location.replace('/entrar/?depois=/admin/'); return; }
+  up.addEventListener('click', async () => {
+    const files = [...$('#files').files];
+    if (!files.length) return show('Escolhe pelo menos um ficheiro.', false);
+    up.disabled = true; list.innerHTML = '';
+    let ok = 0;
+    for (const f of files) {
+      const slug = f.name.replace(/\.html?$/i, '').trim();
+      const body_html = await f.text();
+      const { error } = await sb.from('product_content').upsert({ product_slug: slug, body_html, updated_at: new Date().toISOString() });
+      const li = document.createElement('li');
+      li.textContent = error ? `${slug}: erro (${error.message})` : `${slug}: enviado`;
+      list.append(li);
+      if (!error) ok++;
+    }
+    up.disabled = false;
+    show(`${ok} de ${files.length} guias enviados.`, ok === files.length);
+  });
 }
 
 // ---------- arranque ----------
@@ -173,6 +199,7 @@ async function reader(user) {
   quiz(user);
   loginForm();
   reader(user);
+  admin(user);
   animate();
 
   document.addEventListener('click', (e) => {
