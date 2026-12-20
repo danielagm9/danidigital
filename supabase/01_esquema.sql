@@ -84,28 +84,4 @@ create policy "conteudo so com acesso" on public.product_content
 -- Nenhuma política de insert/update/delete: ninguém escreve pelo site.
 -- As compras são gravadas só pelo servidor (fase 3), com a chave secreta.
 
--- 7. PRODUTOS INICIAIS
-insert into public.products (slug, title, subtitle, price_cents, kind, is_free, color, sort) values
-  ('fase-0', 'Código Inverso: Fase 0', 'As aulas grátis para descobrires o que as pessoas já procuram', 0, 'produto', true, '#16161A', 1),
-  ('amostra-sites', 'Sites de 1 €: amostra grátis', 'As primeiras páginas do ebook', 0, 'produto', true, '#FFE14D', 2),
-  ('sites-1-euro', 'Sites de 1 €', 'Cria sites sem saber programar e vende-os a negócios da tua zona', 490, 'produto', false, '#2F5BFF', 10),
-  ('guia-construcao', 'Guia de construção', 'Ecrã a ecrã, do ficheiro ao site no ar com domínio próprio', 990, 'produto', false, '#2F6FEB', 20),
-  ('pack-prompts', 'Pack de prompts', '5 sites completos para copiar e o prompt de demonstração', 290, 'produto', false, '#6E56CF', 30),
-  ('prospecao', 'Prospeção de clientes', 'Onde estão os negócios que precisam de site e o que lhes dizer', 290, 'produto', false, '#F38020', 40),
-  ('kit-venda', 'Kit de venda', 'Pacotes de preço, proposta e respostas às objeções', 390, 'produto', false, '#E5484D', 50),
-  ('verificacao-final', 'Verificação Final', 'Segurança, Google, IAs e a lei, antes de entregares', 490, 'produto', false, '#1F9D6A', 60),
-  ('calculadora-preco', 'Calculadora do Preço Justo', 'Quanto cobrar sem ficar a perder', 490, 'produto', false, '#FFB020', 70),
-  ('7-tipos', 'Os 7 Tipos de Infoprodutos', 'Qual o formato certo para a tua ideia', 390, 'produto', false, '#8E4EC6', 80),
-  ('pacote-sites', 'Pacote completo: Sites de 1 €', 'Os 6 guias e todos os bónus', 1900, 'pacote', false, '#16161A', 5)
-on conflict (slug) do update set
-  title = excluded.title, subtitle = excluded.subtitle, price_cents = excluded.price_cents,
-  kind = excluded.kind, is_free = excluded.is_free, color = excluded.color, sort = excluded.sort;
-
--- O ebook inclui os 2 bónus: quem o compra tem também a calculadora e os 7 tipos.
--- O pacote inclui tudo.
-insert into public.bundle_items (bundle_slug, product_slug) values
-  ('pacote-sites','sites-1-euro'), ('pacote-sites','guia-construcao'), ('pacote-sites','pack-prompts'),
-  ('pacote-sites','prospecao'), ('pacote-sites','kit-venda'), ('pacote-sites','verificacao-final'),
-  ('pacote-sites','calculadora-preco'), ('pacote-sites','7-tipos'),
-  ('sites-1-euro','calculadora-preco'), ('sites-1-euro','7-tipos')
-on conflict do nothing;
+-- 7. Os produtos estão no ficheiro 02_produtos.sql

@@ -1,25 +1,28 @@
 # Dani.digital_
 
-Site de produtos digitais com área de membros. Fica no ar com GitHub + Cloudflare Pages, e usa Supabase (contas, compras, conteúdo), Stripe (pagamentos) e Resend (emails).
+Site de produtos digitais com área de membros e Clube. Alojado na Cloudflare, com Supabase (contas, compras, conteúdo, chat), Stripe (pagamentos e subscrições) e Resend (emails).
 
 ## Como está organizado
 
-- `index.html`: página inicial e loja com todos os produtos
-- `entrar.html`: entrada por email, sem palavra-passe
-- `ler.html?p=...`: página de cada produto. Mostra o conteúdo a quem tem acesso e o cadeado a quem não tem
-- `assets/`: estilo, código partilhado e configuração pública
+- `index.html`, `sites/`, `produtos/`, `clube/`, `blogue/`, `produto/<nome>/`, `termos/`, `privacidade/`, `cookies/`: páginas públicas, cada uma com endereço próprio (bom para o Google)
+- `entrar/`: entrada por email, sem palavra-passe
+- `ler/?p=<produto>`: leitura dos guias. O conteúdo vem da base de dados e só aparece a quem tem acesso
+- `assets/`: estilo (`site.css`), código partilhado (`site.js`) e configuração pública (`config.js`)
+- `tools/`: o gerador das páginas (`build.py`) e os textos e produtos (`data.json`)
 - `supabase/`: ficheiros SQL para correr no Supabase, por ordem
-- `_headers`: regras de segurança que a Cloudflare aplica ao site
+- `sitemap.xml`, `robots.txt`, `404.html`, `_headers`: Google, página de erro e regras de segurança
 
-## Fase 1: pôr a funcionar
+## Mudar textos ou produtos
 
-1. **Supabase** › SQL Editor › New query: cola o conteúdo de `supabase/01_esquema.sql` e carrega em Run.
-2. **Supabase** › Project Settings › API: copia o *Project URL* e a chave *anon public* para `assets/config.js`. Nunca uses a chave *service_role* neste ficheiro.
-3. **Supabase** › Authentication › URL Configuration:
-   - Site URL: `https://danidigital.pt`
-   - Redirect URLs: `https://danidigital.pt/**` e o endereço `.pages.dev` do projeto, também com `/**` no fim
+Edita `tools/data.json` ou `tools/build.py` e corre `python3 tools/build.py`. As páginas são geradas de novo.
+
+## Pôr a funcionar
+
+1. **Supabase** › SQL Editor: corre `supabase/01_esquema.sql` e depois `supabase/02_produtos.sql`.
+2. **Supabase** › Project Settings › API: copia o *Project URL* e a chave *anon public* para `assets/config.js`. Nunca a chave *service_role*.
+3. **Supabase** › Authentication › URL Configuration: Site URL `https://danidigital.pt`, Redirect URLs `https://danidigital.pt/**` e o endereço `.pages.dev` com `/**`.
 4. **Cloudflare** › Workers e Pages › Criar › Pages › ligar a este repositório. Definições de build: tudo em branco.
 
 ## Segurança
 
-O conteúdo pago está na tabela `product_content` e só é entregue a quem tem acesso, pelas regras RLS da base de dados. Ninguém consegue gravar compras a partir do site: isso só acontece no servidor, depois de o Stripe confirmar o pagamento (fase 3).
+O conteúdo pago está na tabela `product_content` e só é entregue a quem tem acesso, pelas regras RLS. As compras só são gravadas pelo servidor, depois de o Stripe confirmar o pagamento.

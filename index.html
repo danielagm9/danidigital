@@ -1,136 +1,104 @@
-<!doctype html>
-<html lang="pt-PT">
+<!DOCTYPE html>
+<html lang="pt-PT" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dani.digital_ | Produtos digitais sem saber programar</title>
-<meta name="description" content="Guias práticos em português de Portugal para criar e vender online só com o telemóvel.">
-<link rel="stylesheet" href="/assets/style.css">
-<script src="/assets/vendor/supabase.js"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316161A'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='16' fill='%23FFE14D' text-anchor='middle'%3Ed_%3C/text%3E%3C/svg%3E">
+<title>Dani.digital_ | Ganha dinheiro online sem saber programar</title>
+<meta name="description" content="Guias práticos em português de Portugal para criar sites e produtos digitais só com o telemóvel, sem saber programar e sem pagar alojamento.">
+<link rel="canonical" href="https://danidigital.pt/">
+
+<meta property="og:title" content="Dani.digital_ | Ganha dinheiro online sem saber programar">
+<meta property="og:description" content="Guias práticos em português de Portugal para criar sites e produtos digitais só com o telemóvel, sem saber programar e sem pagar alojamento.">
+<meta property="og:url" content="https://danidigital.pt/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="Dani.digital_">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Dani.digital_", "url": "https://danidigital.pt", "logo": "https://danidigital.pt/img/favicon.svg"}, {"@type": "WebSite", "name": "Dani.digital_", "url": "https://danidigital.pt", "inLanguage": "pt-PT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso de computador?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Os guias são feitos para ler e aplicar no telemóvel. Um computador ajuda, mas não é obrigatório."}}, {"@type": "Question", "name": "E se eu não perceber nada de tecnologia?", "acceptedAnswer": {"@type": "Answer", "text": "É exatamente para ti. Tudo é explicado com exemplos do dia a dia, sem palavras difíceis, e no Clube podes perguntar."}}, {"@type": "Question", "name": "Como recebo os produtos?", "acceptedAnswer": {"@type": "Answer", "text": "Depois do pagamento, abrem logo na tua área. Entras sempre com o teu email, no telemóvel ou no computador."}}, {"@type": "Question", "name": "Posso comprar só um guia?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Cada guia compra-se em separado. Se quiseres vários, o pacote sai mais barato."}}, {"@type": "Question", "name": "Quanto vou ganhar?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do tempo que dedicares e de quantos clientes ou vendas conseguires. Os guias dão-te o método e exemplos de preços reais do mercado, não promessas de rendimento."}}]}]}</script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="/">Dani.digital_</a>
-    <nav class="nav" aria-label="Principal">
-      <a class="lnk hide-m" href="/#produtos">Produtos</a>
-      <a class="lnk hide-m" href="/#clube">Clube</a>
-      <span id="auth-slot"><a class="btn sm" href="/entrar.html">Entrar</a></span>
-    </nav>
-  </div>
-</header>
+<a class="sr" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top"><div class="w">
+<a class="logo" href="/">Dani.digital_</a>
+<nav class="nav" aria-label="Principal"><a href="/" aria-current=page>Início</a><a href="/sites/">Sites</a><a href="/produtos/">Produtos</a><a href="/clube/">Clube</a><a href="/blogue/">Blogue</a></nav>
+<span class="acc" id="acc"><a class="btn" href="/entrar/">Entrar</a></span>
+</div></header>
 <main id="conteudo">
-<div class="wrap">
-  <section class="hero">
-    <div class="txt">
-      <div class="kick">Produtos digitais sem saber programar</div>
-      <h1 style="margin-top:12px">Aprende a criar e a vender online, <span class="serif" style="color:var(--blue)">só com o telemóvel.</span></h1>
-      <p>Guias curtos e práticos, em português de Portugal. Compras uma vez, lês quando quiseres, e as atualizações aparecem-te sem pagar mais.</p>
-      <div class="actions">
-        <a class="btn pri" href="#produtos">Ver os produtos</a>
-        <a class="btn" href="/ler.html?p=fase-0">Começar pelas aulas grátis</a>
-      </div>
-    </div>
-    <div class="me">
-      <img src="/img/dani.jpg" alt="Dani, autora dos guias" width="320" height="320">
-      <span class="tag hand">olá, sou a Dani!</span>
-    </div>
-  </section>
-</div>
 
-<section class="sec" id="produtos" aria-labelledby="t-prod">
-  <div class="wrap">
-    <div class="kick">A loja</div>
-    <h2 id="t-prod">Todos os produtos</h2>
-    <div class="filters" role="group" aria-label="Filtrar">
-      <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
-      <button class="chip" type="button" data-f="meus" aria-pressed="false">Os meus</button>
-      <button class="chip" type="button" data-f="gratis" aria-pressed="false">Grátis</button>
-    </div>
-    <div class="grid" id="grid" aria-live="polite"><div class="empty">A carregar…</div></div>
-  </div>
-</section>
+<div class="w"><section class="hero" aria-labelledby="h1">
+ <div class="ey">Para quem não sabe programar</div>
+ <h1 id="h1" style="margin-top:14px">O teu telemóvel pode ser o teu <span class="it">segundo rendimento.</span></h1>
+ <p class="sub">Mesmo sem saber programar. Mesmo sem dinheiro para investir. Eu sei que é possível, porque comecei exatamente assim.</p>
+ <div class="acts"><a class="btn p" href="#quiz" data-go="quiz">Descobre o teu caminho</a><a class="btn" href="/produto/fase-0/">Começar grátis</a></div>
+ <ul class="proof"><li>Em português de Portugal</li><li>Feito para o telemóvel</li><li>Atualizações incluídas</li></ul>
+</section></div>
 
-<section class="sec" id="clube">
-  <div class="wrap">
-    <div style="background:var(--blue);color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
-      <div style="flex:1 1 420px">
-        <div class="kick" style="color:var(--yellow)">Em breve</div>
-        <h2 style="font-size:clamp(30px,3.8vw,46px);font-weight:800;margin-top:10px">O Clube <span class="serif">Dani.digital_</span></h2>
-        <p style="color:#DDE5FF;font-size:18px;max-width:540px">Uma comunidade com chat em tempo real, para tirares dúvidas, partilhares vitórias e criares ao lado de quem está no mesmo caminho.</p>
-      </div>
-      <div style="background:#fff;color:var(--ink);border-radius:22px;padding:22px 26px;text-align:center">
-        <div style="font-size:14px;font-weight:700;color:var(--muted)">por mês</div>
-        <div style="font-size:48px;font-weight:800;letter-spacing:-.04em">9,90 €</div>
-        <div style="font-size:13px;color:var(--muted)">ou 79 € por ano</div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="blk alt" id="quiz" aria-live="polite"><div class="w nw" id="quiz-box"><div class="ey">Descobre o teu caminho em 1 minuto</div><h2 class="h2">Responde a 5 perguntas rápidas.</h2><p class="lead">No fim mostro-te por onde começar, no teu caso.</p><div class="acts"><a class="btn p" href="/sites/">Ver os guias</a></div></div></section>
 
-<script type="module">
-import { sb, configured, el, euros, accessibleSlugs, buy, notConfigured } from '/assets/app.js';
-const grid = document.getElementById('grid');
-let products = [], access = new Set(), filter = 'todos';
+<section class="blk" aria-labelledby="h-hist"><div class="w nw story">
+ <div class="sig" style="margin:0 0 22px"><img src="/img/dani.jpg" alt="Dani, autora da Dani.digital_" width="52" height="52"><div><b>Dani</b><div class="note">Dani.digital_</div></div></div>
+ <div class="ey">A minha história</div>
+ <h2 class="h2" id="h-hist">Comecei com o mesmo medo que tu tens agora.</h2>
+ <div class="tale">
+ <p>Há cerca de 15 anos, só queria <b>um dinheiro extra ao fim do mês</b>. Tinha um emprego a tempo inteiro e nenhuma formação em informática.</p>
+ <p>Comecei com traduções, transcrições e treino de inteligência artificial, à noite, depois do trabalho. Pagava pouco e eu continuava a <b>trocar horas por dinheiro</b>.</p>
+ <p>Pensei em desistir muitas vezes. Mas fui aprendendo, um erro de cada vez, até perceber que <b>não era falta de talento, era falta de método</b>.</p>
+ <p>Hoje crio os meus produtos digitais e ponho sites online sem programar. Juntei tudo em guias simples, para fazeres <b>em semanas o que eu demorei anos</b> a descobrir.</p>
+ </div>
+</div></section>
 
-const lockIc = () => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('width','14');s.setAttribute('height','14');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML='<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/>'; return s; };
+<section class="blk alt" aria-labelledby="h-mitos"><div class="w">
+ <div class="ey">O que te está a travar</div>
+ <h2 class="h2" id="h-mitos">Três mentiras que te contaram <span class="it">sobre ganhar dinheiro online</span></h2>
+ <div class="myths">
+  <div class="myth"><p style="margin:0"><span class="lb">O que pensas</span><s>"Preciso de saber programar."</s></p><div><span class="lb" style="color:var(--acc)">A verdade</span><b>A IA escreve o código por ti.</b><p>Tu descreves o que queres, copias e colas. O resto são cliques.</p></div></div>
+  <div class="myth"><p style="margin:0"><span class="lb">O que pensas</span><s>"Preciso de investir muito dinheiro."</s></p><div><span class="lb" style="color:var(--acc)">A verdade</span><b>Há ferramentas profissionais grátis.</b><p>As mesmas que grandes empresas usam. No caso dos sites, só pagas o domínio.</p></div></div>
+  <div class="myth"><p style="margin:0"><span class="lb">O que pensas</span><s>"Primeiro crio, depois vejo se vende."</s></p><div><span class="lb" style="color:var(--acc)">A verdade</span><b>Primeiro vês o que procuram, depois crias.</b><p>É a base do Código Inverso, e é o que evita meses de trabalho para nada.</p></div></div>
+ </div>
+</div></section>
 
-function card(p) {
-  const has = access.has(p.slug);
-  const action = has
-    ? el('a', { class: 'btn pri sm', href: `/ler.html?p=${p.slug}` }, p.kind === 'pacote' ? 'Ver o que inclui' : 'Abrir')
-    : el('button', { class: 'btn sm', type: 'button', onclick: (e) => buy(p.slug, e.currentTarget) }, 'Comprar');
-  if (p.kind === 'pacote') {
-    return el('article', { class: 'card pack' },
-      el('div', { class: 'bd' },
-        el('div', { class: 'kick', style: 'color:var(--yellow)' }, has ? 'Já é teu' : 'A melhor escolha'),
-        el('h3', {}, p.title),
-        el('p', {}, p.subtitle),
-        el('div', { class: 'ft' }, el('span', { class: 'price' }, euros(p.price_cents)), action)));
-  }
-  return el('article', { class: 'card' },
-    el('div', { class: 'cov', style: `background:${p.color}` },
-      el('span', { class: 'badge' }, p.is_free ? 'Grátis' : has ? 'Tens acesso' : [lockIc(), ' Bloqueado']),
-      el('span', { class: 'nm', style: ['#FFE14D','#FFB020'].includes(p.color) ? 'color:#16161A;text-shadow:none' : '' }, p.title)),
-    el('div', { class: 'bd' },
-      el('p', {}, p.subtitle),
-      el('div', { class: 'ft' },
-        el('span', { class: 'price' + (p.is_free ? ' free' : '') }, has && !p.is_free ? 'Comprado' : euros(p.price_cents)),
-        has ? action : el('span', { style: 'display:flex;gap:6px' },
-          el('a', { class: 'btn sm', href: `/ler.html?p=${p.slug}`, 'aria-label': `Ver detalhes de ${p.title}` }, 'Ver'), action))));
-}
+<section class="blk" id="caminhos" aria-labelledby="h-cam"><div class="w">
+ <div class="ey">Escolhe o teu caminho</div>
+ <h2 class="h2" id="h-cam">Duas formas de começar. <span class="it">As duas só com o telemóvel.</span></h2>
+ <div class="paths">
+  <a class="path" href="/sites/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></span><h3>Vender sites a negócios da tua zona</h3><p>Há cafés, cabeleireiros e oficinas com ótimas avaliações e nenhum site. Tu crias com IA, pões online grátis e cobras.</p><ul><li><span>Custa-te</span><b>a partir de 1 €*</b></li><li><span>Vendes por</span><b>250 a 1.500 €</b></li><li><span>E todos os meses</span><b>+10 a 25 € por cliente</b></li></ul><span class="go">Ver os guias de sites →</span></a>
+  <a class="path" href="/produtos/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></span><h3>Criar os teus produtos digitais</h3><p>Ebooks, guias e ferramentas que vendes as vezes que quiseres. Descobres o que as pessoas já procuram antes de criares.</p><ul><li><span>Começa com</span><b>aulas grátis</b></li><li><span>Aprende a</span><b>definir o preço certo</b></li><li><span>Lança o primeiro</span><b>num fim de semana</b></li></ul><span class="go">Ver os produtos →</span></a>
+ </div>
+ <p class="note" style="margin-top:16px">* 1 € + IVA, preço do domínio no 1.º ano no meu último projeto; a renovação custa mais. Os valores de venda são referências de mercado, não garantias de rendimento.</p>
+</div></section>
 
-function render() {
-  const list = products.filter(p =>
-    filter === 'todos' ? true : filter === 'gratis' ? p.is_free : access.has(p.slug));
-  grid.replaceChildren(...(list.length ? list.map(card) : [el('div', { class: 'empty' },
-    filter === 'meus' ? 'Ainda não tens produtos. Começa pelos grátis!' : 'Sem produtos.')]));
-}
+<section class="blk alt" aria-labelledby="h-como"><div class="w">
+ <div class="ey">Como funciona</div>
+ <h2 class="h2" id="h-como">Compras uma vez. <span class="it">É teu para sempre.</span></h2>
+ <div class="steps">
+  <div><b>Escolhes o guia</b><p>Cada produto tem a sua página. Vês o que inclui e lês o início antes de decidir.</p></div>
+  <div><b>Pagas com segurança</b><p>Pagamento pelo Stripe. A conta cria-se com o teu email, sem palavra-passe.</p></div>
+  <div><b>Lês já, no telemóvel</b><p>Abre logo na tua área. Quando atualizo um guia, a nova versão aparece-te sem pagares mais.</p></div>
+ </div>
+</div></section>
 
-document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
-  filter = b.dataset.f;
-  document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  render();
-}));
+<section class="blk dk" aria-labelledby="h-clube"><div class="w ctab">
+ <div><div class="ey" style="color:#7FD8B4">O Clube</div><h2 class="h2" id="h-clube">Quem tenta sem apoio desiste. <span class="it">Em grupo, avança-se.</span></h2><p class="lead">Um chat em tempo real com quem está no mesmo caminho. Tiras dúvidas no próprio dia, partilhas vitórias e tens a Dani por perto.</p></div>
+ <a class="btn inv" href="/clube/">Conhecer o Clube</a>
+</div></section>
 
-if (!configured) notConfigured(grid);
-else {
-  const { data, error } = await sb.from('products').select('*').order('sort');
-  if (error) grid.replaceChildren(el('div', { class: 'empty' }, 'Não foi possível carregar os produtos.'));
-  else { products = data; access = await accessibleSlugs(products); render(); }
-}
-</script>
+<section class="blk"><div class="w"><div class="ey">Ainda com dúvidas?</div><h2 class="h2">Perguntas frequentes</h2><div class="faq"><details><summary>Preciso de computador?</summary><p>Não. Os guias são feitos para ler e aplicar no telemóvel. Um computador ajuda, mas não é obrigatório.</p></details><details><summary>E se eu não perceber nada de tecnologia?</summary><p>É exatamente para ti. Tudo é explicado com exemplos do dia a dia, sem palavras difíceis, e no Clube podes perguntar.</p></details><details><summary>Como recebo os produtos?</summary><p>Depois do pagamento, abrem logo na tua área. Entras sempre com o teu email, no telemóvel ou no computador.</p></details><details><summary>Posso comprar só um guia?</summary><p>Sim. Cada guia compra-se em separado. Se quiseres vários, o pacote sai mais barato.</p></details><details><summary>Quanto vou ganhar?</summary><p>Depende do tempo que dedicares e de quantos clientes ou vendas conseguires. Os guias dão-te o método e exemplos de preços reais do mercado, não promessas de rendimento.</p></details></div></div></section>
+
+<section class="blk alt"><div class="w final">
+ <div class="ey">Daqui a 30 dias</div>
+ <h2 class="h2">Podes ter o teu primeiro site vendido. <span class="it">Ou estar exatamente onde estás hoje.</span></h2>
+ <p class="lead" style="max-width:560px">A escolha é tua. Começa pelas aulas grátis, sem cartão, e vê se é para ti.</p>
+ <div class="acts" style="justify-content:center"><a class="btn p" href="/produto/fase-0/">Começar grátis</a><a class="btn" href="/sites/">Ver os guias</a></div>
+</div></section>
+<script type="application/json" id="quiz-data">{"Q": [{"q": "Gostavas de criar uma fonte de rendimento extra online?", "a": ["Sim, quero muito", "Sim, mas não sei por onde começar", "Ainda estou só a explorar"]}, {"q": "O que já sabes do mundo digital?", "a": ["Quase nada", "Uso o telemóvel e as redes sociais à vontade", "Já criei alguma coisa online"]}, {"q": "Já compraste algum produto digital?", "a": ["Nunca", "Sim, ebooks ou guias", "Sim, cursos, comunidades ou mentorias"]}, {"q": "Quanto tempo tens por semana?", "a": ["Menos de 2 horas", "2 a 5 horas", "Mais de 5 horas"]}, {"q": "O que gostavas de aprender primeiro?", "a": ["Vender sites a negócios da minha zona", "Criar os meus próprios produtos", "Ainda não sei, quero ver as duas"]}], "PATH": {"0": ["amostra-sites", "sites-1-euro", "guia-construcao", "pack-prompts", "prospecao", "kit-venda", "verificacao-final"], "1": ["fase-0", "7-tipos", "20-ideias", "calculadora", "ebook-48h", "codigo-inverso"], "2": ["fase-0", "amostra-sites", "sites-1-euro", "7-tipos", "calculadora", "codigo-inverso"]}, "WHY": {"amostra-sites": "Lê grátis e vê se é para ti.", "sites-1-euro": "Percebe o negócio e as ferramentas.", "guia-construcao": "Põe o primeiro site no ar.", "pack-prompts": "Cria sites profissionais mais depressa.", "prospecao": "Encontra os primeiros clientes.", "kit-venda": "Fecha a venda com confiança.", "verificacao-final": "Entrega com segurança e dentro da lei.", "fase-0": "Descobre o que as pessoas procuram.", "7-tipos": "Escolhe o formato certo.", "20-ideias": "Ganha ideias para começar.", "calculadora": "Define o teu preço.", "ebook-48h": "Lança o primeiro produto.", "codigo-inverso": "Domina o método completo."}, "P": {"amostra-sites": ["Sites de 1 €: amostra grátis", "Grátis"], "sites-1-euro": ["Sites de 1 €", "4,90 €"], "guia-construcao": ["Guia de construção", "9,90 €"], "pack-prompts": ["Pack de prompts", "2,90 €"], "prospecao": ["Prospeção de clientes", "2,90 €"], "kit-venda": ["Kit de venda", "3,90 €"], "verificacao-final": ["Verificação Final", "4,90 €"], "fase-0": ["Código Inverso: Fase 0", "Grátis"], "20-ideias": ["20 Ideias de Infoprodutos", "Grátis"], "calculadora": ["Calculadora do Preço Justo", "4,90 €"], "7-tipos": ["Os 7 Tipos de Infoprodutos", "3,90 €"], "50-ideias": ["50 Ideias de Infoprodutos", "4,90 €"], "ebook-48h": ["Do Zero ao 1.º Ebook em 48h", "9 €"], "codigo-inverso": ["Decifra o Código Inverso", "47 €"]}}</script>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <strong style="color:#fff;font-size:18px">Dani.digital_</strong>
-    <nav aria-label="Legal">
-      <a href="/termos.html">Termos</a><a href="/privacidade.html">Privacidade</a><a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a>
-    </nav>
-    <small>Produtos digitais para criar, lançar e vender, sem saber programar. Os resultados apresentados são exemplos e estimativas, não garantias.</small>
-  </div>
-</footer>
+<footer class="foot"><div class="w"><b style="color:#fff">Dani.digital_</b><span><a href="/blogue/">Blogue</a> · <a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a> · <a href="/cookies/">Cookies</a> · <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a></span><span>Produtos digitais para criar e vender online sem saber programar.</span></div></footer>
+<div class="ck" id="ck" hidden><p>Usamos apenas cookies essenciais, para manter a sessão e lembrar o questionário. <a href="/cookies/">Saber mais</a></p><button class="btn p" id="cko" type="button">Entendi</button></div>
+<script src="/assets/vendor/supabase.js"></script>
+<script type="module" src="/assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ler/
+Disallow: /entrar/
+Sitemap: https://danidigital.pt/sitemap.xml
