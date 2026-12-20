@@ -149,11 +149,8 @@ async function reader(user) {
   if (!hs.length) $('#toc').remove();
   else {
     const toc = $('#toc'), N = hs.length;
-    toc.innerHTML = `<button class="toc-btn" type="button" aria-expanded="false"><span class="n">1/${N}</span><span class="t"></span><span class="i">Índice ▾</span></button><div class="toc-list">${hs.map((h, i) => `<a href="#s${i}">${i + 1}. ${esc(h.textContent)}</a>`).join('')}</div><i class="bar"></i>`;
-    const btn = $('.toc-btn', toc), links = $$('.toc-list a', toc), bar = $('.bar', toc);
-    const close = () => { toc.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); $('.i', btn).textContent = 'Índice ▾'; };
-    btn.addEventListener('click', () => { const o = toc.classList.toggle('open'); btn.setAttribute('aria-expanded', o); $('.i', btn).textContent = o ? 'Fechar ▴' : 'Índice ▾'; });
-    links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); close(); const y = hs[i].getBoundingClientRect().top + scrollY - 128; scrollTo({ top: y, behavior: 'smooth' }); }));
+    toc.innerHTML = `<div class="toc-btn" aria-live="polite"><span class="n">1/${N}</span><span class="t"></span></div><i class="bar"></i>`;
+    const btn = $('.toc-btn', toc), bar = $('.bar', toc);
     let cur = -1;
     const spy = () => {
       let k = 0;
@@ -161,7 +158,6 @@ async function reader(user) {
       const ct = $('#ct').getBoundingClientRect();
       bar.style.width = Math.min(100, Math.max(0, (160 - ct.top) / ct.height * 100)) + '%';
       if (k === cur) return; cur = k;
-      links.forEach((a, i) => a.classList.toggle('on', i === k));
       $('.n', btn).textContent = `${k + 1}/${N}`; $('.t', btn).textContent = hs[k].textContent;
     };
     addEventListener('scroll', spy, { passive: true }); spy();

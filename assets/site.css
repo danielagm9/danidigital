@@ -152,7 +152,7 @@ section{scroll-margin-top:80px}
 .own{display:inline-flex;align-items:center;gap:6px;color:#17784F;font-weight:700;font-size:14px}
 .read h1{font-size:clamp(36px,5vw,52px);margin-top:10px}
 .toc{position:sticky;top:66px;z-index:4;margin:24px 0 8px;background:rgba(250,248,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.toc-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;background:none;border:0;font:600 15px Inter,sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.toc-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;background:none;border:0;font:600 15px Inter,sans-serif;color:var(--ink);text-align:left;}
 .toc-btn .n{flex:none;background:var(--acc);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px}
 .toc-btn .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toc-btn .i{flex:none;font-size:13px;color:var(--acc);font-weight:700}
