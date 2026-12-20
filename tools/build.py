@@ -372,7 +372,7 @@ def llms():
 
 > Produtos digitais em português de Portugal para quem quer criar uma renda extra online sem saber programar: criar sites simples e vendê-los a negócios locais, e criar e vender infoprodutos. Os guias são lidos no próprio site, depois de comprados.
 
-Criado por Daniela Marinho. Ganhos apresentados no site são estimativas e não garantias. Para cobrar por serviços em Portugal é preciso ter atividade aberta nas Finanças.
+Criado pela Dani, da Dani.digital_. Ganhos apresentados no site são estimativas e não garantias. Para cobrar por serviços em Portugal é preciso ter atividade aberta nas Finanças.
 
 ## Secções principais
 
@@ -385,7 +385,7 @@ Criado por Daniela Marinho. Ganhos apresentados no site são estimativas e não 
 ## Guias de sites
 
 {prod('sites')}
-- [{PACK['title']}]({SITE}/pacote/{PACK['slug']}/): os guias de sites juntos com desconto. Preço: {eur(PACK['price'])}.
+- [{PACK['title']}]({SITE}/produto/{PACK['slug']}/): os guias de sites juntos com desconto. Preço: {eur(PACK['price'])}.
 
 ## Produtos digitais
 
