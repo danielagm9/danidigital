@@ -163,7 +163,7 @@ async function reader(user) {
       const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 || ct.bottom <= innerHeight;
       let k = 0;
       hs.forEach((h, i) => { if (h.getBoundingClientRect().top < lim) k = i; });
-      if (end) k = N - 1;
+      if (end || hs[N - 1].getBoundingClientRect().top < innerHeight * 0.5) k = N - 1;
       const pc = end ? 100 : Math.min(100, Math.max(0, (lim - ct.top) / span * 100));
       if (pc >= 100 && !toc.dataset.done) {
         toc.dataset.done = '1';

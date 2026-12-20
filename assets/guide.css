@@ -281,3 +281,7 @@
 .guide .g-foot{display:none}
 .guide img{max-width:100%;height:auto}
 @media(min-width:700px){.guide{zoom:1.15}}
+.guide .g-prod{color:#16161A}
+.guide .g-prod[style*="#FFE14D"] b,.guide .g-prod[style*="#FFE14D"] .g-pr{color:#16161A}
+.guide .g-prod[style*="#FFE14D"] span{color:#3A3A40}
+.guide a .g-prod{transition:transform .15s}.guide a:active .g-prod{transform:scale(.98)}
