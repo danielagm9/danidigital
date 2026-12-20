@@ -14,6 +14,7 @@ export default {
       if (url.pathname === '/api/clube/checkout' && req.method === 'POST') return await clubCheckout(req, env, url);
       if (url.pathname === '/api/clube/cancelar' && req.method === 'POST') return await clubCancel(req, env, true);
       if (url.pathname === '/api/clube/retomar' && req.method === 'POST') return await clubCancel(req, env, false);
+      if (url.pathname === '/api/conta/apagar' && req.method === 'POST') return await deleteAccount(req, env);
       if (url.pathname === '/api/estado') return json({ servidor: 'ok', stripe: !!env.STRIPE_SECRET_KEY, stripe_teste: String(env.STRIPE_SECRET_KEY || '').trim().startsWith('sk_test_'), stripe_tipo: (String(env.STRIPE_SECRET_KEY || '').trim().match(/^(sk|pk|rk|whsec)_(test|live)?_?/) || ['outro'])[0], supabase_tipo: (String(env.SUPABASE_SERVICE_KEY || '').trim().match(/^sb_(secret|publishable)_/) || [env.SUPABASE_SERVICE_KEY ? 'outro' : 'nenhum'])[0], webhook: !!env.STRIPE_WEBHOOK_SECRET, supabase: !!env.SUPABASE_SERVICE_KEY });
       if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
       return env.ASSETS.fetch(req);
@@ -227,4 +228,25 @@ async function saveSubscription(env, sub) {
   });
   if (!r.ok) throw new Error(`Supabase ${r.status}: ${await r.text()}`);
   return { saved: 'subscription', status: sub.status };
+}
+
+// ---------- 4. Eliminar conta ----------
+async function deleteAccount(req, env) {
+  if (!env.SUPABASE_SERVICE_KEY) return json({ error: 'not_configured' }, 404);
+  const user = await getUser(req, env);
+  if (!user) return json({ error: 'login' }, 401);
+  const { confirm } = await req.json().catch(() => ({}));
+  if (confirm !== 'ELIMINAR') return json({ error: 'confirm' }, 400);
+  // termina já qualquer subscrição do Clube, para não haver mais cobranças
+  const r = await admin(env, `subscriptions?user_id=eq.${user.id}&select=stripe_subscription_id,status`);
+  const subs = r.ok ? await r.json() : [];
+  for (const s of subs) {
+    if (['active', 'trialing', 'past_due', 'incomplete'].includes(s.status) && env.STRIPE_SECRET_KEY) {
+      await fetch(`https://api.stripe.com/v1/subscriptions/${s.stripe_subscription_id}`, { method: 'DELETE', headers: { authorization: `Bearer ${String(env.STRIPE_SECRET_KEY).trim()}` } });
+    }
+  }
+  const key = String(env.SUPABASE_SERVICE_KEY).trim();
+  const d = await fetch(`${env.SUPABASE_URL}/auth/v1/admin/users/${user.id}`, { method: 'DELETE', headers: { apikey: key, authorization: `Bearer ${key}` } });
+  if (!d.ok) throw new Error(`Supabase auth ${d.status}: ${await d.text()}`);
+  return json({ ok: true });
 }

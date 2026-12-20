@@ -171,6 +171,7 @@ async function reader(user) {
         btn.append(ok); setTimeout(() => ok.remove(), 1800);
       } else if (pc < 95) delete toc.dataset.done;
       bar.style.width = pc + '%';
+      saveProgress(slug, pc);
       $('.n', btn).style.setProperty('--p', pc + '%');
       if (k === cur) return; cur = k;
       $('.n', btn).textContent = `${k + 1}/${N}`; $('.t', btn).textContent = hs[k].textContent;
@@ -229,7 +230,7 @@ async function clubePage(user) {
 
 // ---------- Clube: a sala ----------
 const CHANS = [['geral', 'Geral'], ['duvidas', 'Dúvidas'], ['vitorias', 'Vitórias'], ['anuncios', 'Anúncios']];
-const fmtDate = (iso) => new Date(iso).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtDate = (iso) => new Date(iso).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' });
 const fmtTime = (iso) => { const d = new Date(iso); const today = new Date().toDateString() === d.toDateString(); return today ? d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }); };
 
 async function sala(user) {
@@ -247,19 +248,24 @@ async function sala(user) {
     root.innerHTML = '<div class="box"><div class="ey">Clube Dani.digital_</div><h1 style="margin-top:8px">Ainda não tens <span class="it">subscrição ativa</span></h1><p class="note" style="font-size:16px;margin-top:10px">Escolhe um plano para entrares na sala e falares com a comunidade.</p><a class="btn p" href="/clube/#planos" style="margin-top:16px">Ver os planos</a></div>';
     return;
   }
-  const isAdmin = (admins || []).includes(user.id);
   const adminSet = new Set(admins || []);
+  const isAdmin = adminSet.has(user.id);
   if (!prof) return askName(root, user, () => sala(user));
 
   const sub = (subs || [])[0];
-  let statusHtml = isAdmin && !sub ? 'Entras como administradora.' : '';
-  if (sub) statusHtml = sub.cancel_at_period_end ? `Subscrição cancelada. Tens acesso até ${fmtDate(sub.current_period_end)}.` : `Plano ${sub.plan === 'anual' ? 'anual' : 'mensal'} ativo. Renova a ${fmtDate(sub.current_period_end)}.`;
+  let status = isAdmin && !sub ? 'Entras como administradora' : '';
+  if (sub) status = sub.cancel_at_period_end ? `Termina a ${fmtDate(sub.current_period_end)}` : `${sub.plan === 'anual' ? 'Anual' : 'Mensal'} · renova a ${fmtDate(sub.current_period_end)}`;
   root.innerHTML = `
-    <div class="substat"><span id="sst">${esc(statusHtml)}</span>${sub ? '<button type="button" id="sgo">Gerir subscrição</button>' : ''}</div>
+    <div class="substat"><span>${esc(status)}</span>${sub ? '<button type="button" id="sgo">Gerir subscrição</button>' : ''}</div>
     <div class="subpanel" id="spanel" hidden></div>
     <div class="chans" role="tablist">${CHANS.map(([k, n]) => `<button type="button" role="tab" data-ch="${k}">${n}</button>`).join('')}</div>
     <div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div><div id="cbox"></div></div>
     <p class="rules">Regras: respeito acima de tudo, sem publicidade nem spam, sem partilhar dados pessoais de ninguém. Mensagens que não cumpram são apagadas. Usa "Denunciar" se vires algo que não devia estar aqui.</p>`;
+
+  // barra dos canais fixa logo abaixo do menu principal
+  const hd = $('header.top'), chans = $('.chans');
+  const fit = () => { chans.style.top = Math.round(hd ? hd.getBoundingClientRect().height : 66) + 'px'; };
+  fit(); addEventListener('resize', fit);
 
   // gerir subscrição
   $('#sgo')?.addEventListener('click', () => {
@@ -275,71 +281,141 @@ async function sala(user) {
     if (r.ok) location.reload(); else alert('Não foi possível alterar a subscrição. Tenta de novo.');
   }
 
-  // chat
+  // ---- estado do chat ----
   const names = new Map([[user.id, prof.display_name]]);
   const unread = new Set();
+  const box = $('#msgs');
   let cur = store.get('dd_ch') || 'geral';
   if (!CHANS.some(([k]) => k === cur)) cur = 'geral';
-  const box = $('#msgs');
+  const duv = { mode: 'list', filter: 'abertas', id: null };
 
   async function loadNames(ids) {
-    const miss = [...new Set(ids)].filter((i) => !names.has(i));
+    const miss = [...new Set(ids)].filter((i) => i && !names.has(i));
     if (!miss.length) return;
     const { data } = await sb.from('profiles').select('user_id,display_name').in('user_id', miss);
     (data || []).forEach((p) => names.set(p.user_id, p.display_name));
   }
-  function row(m) {
+  const who = (id) => `<b>${esc(names.get(id) || 'Membro')}</b>${adminSet.has(id) ? ' <span class="badge">Dani.digital_</span>' : ''}`;
+  function acts(m) {
+    if (m.deleted) return '';
     const mine = m.user_id === user.id;
-    const nm = names.get(m.user_id) || 'Membro';
-    const badge = adminSet.has(m.user_id) ? ' <span class="badge">Dani.digital_</span>' : '';
-    const acts = m.deleted ? '' : [
+    const a = [
       mine || isAdmin ? `<button type="button" data-del="${m.id}">Apagar</button>` : '',
       !mine && !adminSet.has(m.user_id) ? `<button type="button" data-rep="${m.id}">Denunciar</button>` : '',
       isAdmin && !mine && !adminSet.has(m.user_id) ? `<button type="button" data-ban="${m.user_id}">Bloquear</button>` : '',
     ].join('');
-    return `<div class="cm${mine ? ' mine' : ''}" id="m${m.id}"><div class="h"><b>${esc(nm)}</b>${badge}<span>${fmtTime(m.created_at)}</span></div><div class="b${m.deleted ? ' del' : ''}">${m.deleted ? 'Mensagem apagada.' : esc(m.body)}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+    return a ? `<div class="acts">${a}</div>` : '';
   }
+  const row = (m) => `<div class="cm${m.user_id === user.id ? ' mine' : ''}" id="m${m.id}"><div class="h">${who(m.user_id)}<span>${fmtTime(m.created_at)}</span></div><div class="b${m.deleted ? ' del' : ''}">${m.deleted ? 'Mensagem apagada.' : esc(m.body)}</div>${acts(m)}</div>`;
   const atBottom = () => box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   const toBottom = () => { box.scrollTop = box.scrollHeight; };
+  const dot = (ch) => { const b = $(`.chans [data-ch="${ch}"]`); if (b && !b.querySelector('.dot')) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>'); };
 
-  function compose() {
+  function compose(placeholder, send) {
     const c = $('#cbox');
-    if (cur === 'anuncios' && !isAdmin) { c.innerHTML = '<div class="compose-note">Só a Dani escreve aqui. Fica atento às novidades.</div>'; return; }
-    c.innerHTML = `<form class="compose" id="cform"><textarea id="ctext" rows="1" maxlength="2000" placeholder="Escreve uma mensagem" aria-label="Mensagem"></textarea><button class="btn p" type="submit">Enviar</button></form>`;
+    if (!send) { c.innerHTML = `<div class="compose-note">${placeholder}</div>`; return; }
+    c.innerHTML = `<form class="compose" id="cform"><textarea id="ctext" rows="1" maxlength="2000" placeholder="${placeholder}" aria-label="${placeholder}"></textarea><button class="btn p" type="submit">Enviar</button></form>`;
     const t = $('#ctext');
     t.addEventListener('input', () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; });
     $('#cform').addEventListener('submit', async (e) => {
       e.preventDefault();
       const body = t.value.trim(); if (!body) return;
       const b = e.target.querySelector('button'); b.disabled = true;
-      const { error } = await sb.from('messages').insert({ channel: cur, body });
+      const { error } = await send(body);
       b.disabled = false;
-      if (error) { alert(error.message.includes('depressa') ? 'Estás a escrever muito depressa. Espera uns segundos.' : 'A mensagem não foi enviada. Tenta de novo.'); return; }
+      if (error) { alert(String(error.message).includes('depressa') ? 'Estás a escrever muito depressa. Espera uns segundos.' : 'A mensagem não foi enviada. Tenta de novo.'); return; }
       t.value = ''; t.style.height = 'auto'; t.focus();
     });
   }
 
-  async function open(ch) {
-    cur = ch; store.set('dd_ch', ch); unread.delete(ch);
-    $$('.chans button').forEach((b) => { b.classList.toggle('on', b.dataset.ch === ch); b.setAttribute('aria-selected', b.dataset.ch === ch); b.querySelector('.dot')?.remove(); });
-    [...unread].forEach((u) => { const b = $(`.chans [data-ch="${u}"]`); if (b && !b.querySelector('.dot')) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>'); });
+  // ---- canais normais ----
+  async function openChannel(ch) {
     box.innerHTML = '<div class="chat-empty">A carregar…</div>';
-    compose();
-    const { data } = await sb.from('messages').select('*').eq('channel', ch).order('created_at', { ascending: false }).limit(60);
+    if (ch === 'anuncios' && !isAdmin) compose('Só a Dani escreve aqui. Fica atento às novidades.');
+    else compose(ch === 'anuncios' ? 'Escreve um anúncio para todos' : 'Escreve uma mensagem', (body) => sb.from('messages').insert({ channel: ch, body }));
+    const { data } = await sb.from('messages').select('*').eq('channel', ch).is('parent_id', null).order('created_at', { ascending: false }).limit(60);
     const list = (data || []).reverse();
     await loadNames(list.map((m) => m.user_id));
     if (cur !== ch) return;
-    const empty = { geral: 'Ainda ninguém escreveu. Diz olá e conta o que estás a construir.', duvidas: 'Tens uma dúvida? Escreve-a aqui, com o máximo de pormenor.', vitorias: 'Conseguiste um cliente, publicaste um site, fizeste uma venda? Partilha aqui.', anuncios: 'As novidades da Dani aparecem aqui.' }[ch];
+    const empty = { geral: 'Ainda ninguém escreveu. Diz olá e conta o que estás a construir.', vitorias: 'Conseguiste um cliente, publicaste um site, fizeste uma venda? Partilha aqui.', anuncios: 'As novidades da Dani aparecem aqui.' }[ch];
     box.innerHTML = list.length ? list.map(row).join('') : `<div class="chat-empty">${empty}</div>`;
     toBottom();
   }
 
-  $$('.chans button').forEach((b) => b.addEventListener('click', () => open(b.dataset.ch)));
+  // ---- dúvidas: lista ----
+  async function duvList() {
+    duv.mode = 'list'; duv.id = null;
+    const open = duv.filter === 'abertas';
+    box.innerHTML = `<div class="seg"><button type="button" data-f="abertas" class="${open ? 'on' : ''}">Abertas</button><button type="button" data-f="resolvidas" class="${open ? '' : 'on'}">Resolvidas ✅</button></div><div id="qlist"><div class="chat-empty">A carregar…</div></div>`;
+    if (open) compose('Escreve a tua dúvida', (body) => sb.from('messages').insert({ channel: 'duvidas', body }));
+    else compose('As dúvidas resolvidas ficam aqui para todos aprenderem com elas.');
+    let q = sb.from('messages').select('*').eq('channel', 'duvidas').is('parent_id', null).eq('deleted', false);
+    q = open ? q.is('resolved_at', null) : q.not('resolved_at', 'is', null);
+    const { data: qs } = await q.order('created_at', { ascending: false }).limit(80);
+    const ids = (qs || []).map((x) => x.id);
+    const { data: reps } = ids.length ? await sb.from('messages').select('parent_id,created_at').in('parent_id', ids).eq('deleted', false) : { data: [] };
+    const info = new Map(ids.map((i) => [i, { n: 0, last: null }]));
+    (reps || []).forEach((r) => { const o = info.get(r.parent_id); o.n++; if (!o.last || r.created_at > o.last) o.last = r.created_at; });
+    const list = (qs || []).map((x) => ({ ...x, n: info.get(x.id).n, last: info.get(x.id).last || x.created_at }));
+    if (open) list.sort((a, b) => (b.last > a.last ? 1 : -1)); else list.sort((a, b) => (b.resolved_at > a.resolved_at ? 1 : -1));
+    await loadNames(list.map((m) => m.user_id));
+    if (cur !== 'duvidas' || duv.mode !== 'list') return;
+    const el = $('#qlist');
+    el.innerHTML = list.length ? list.map((m) => `<button type="button" class="q" data-q="${m.id}"><div class="h">${who(m.user_id)}<span>${fmtTime(m.created_at)}</span></div><div class="qb">${esc(m.body)}</div><div class="qm">${m.resolved_at ? '<span class="ok">✅ Resolvida</span>' : ''}${m.n ? `💬 ${m.n} ${m.n === 1 ? 'resposta' : 'respostas'} · ${fmtTime(m.last)}` : '<span class="new">Sem resposta ainda</span>'}</div></button>`).join('')
+      : `<div class="chat-empty">${open ? 'Não há dúvidas em aberto. Tens alguma? Escreve-a em baixo.' : 'Ainda não há dúvidas resolvidas.'}</div>`;
+    box.scrollTop = 0;
+  }
+
+  // ---- dúvidas: conversa de uma dúvida ----
+  async function duvThread(id) {
+    duv.mode = 'thread'; duv.id = id;
+    box.innerHTML = '<div class="chat-empty">A carregar…</div>';
+    const [{ data: q }, { data: reps }] = await Promise.all([
+      sb.from('messages').select('*').eq('id', id).maybeSingle(),
+      sb.from('messages').select('*').eq('parent_id', id).order('created_at', { ascending: true }).limit(200),
+    ]);
+    if (!q || q.deleted) { duvList(); return; }
+    await loadNames([q.user_id, ...(reps || []).map((r) => r.user_id)]);
+    if (cur !== 'duvidas' || duv.id !== id) return;
+    const canResolve = q.user_id === user.id || isAdmin;
+    const tool = canResolve ? (q.resolved_at ? `<button type="button" class="btn rs" data-res="0">Reabrir dúvida</button>` : `<button type="button" class="btn p rs" data-res="1">✅ Marcar como resolvida</button>`) : '';
+    box.innerHTML = `<button type="button" class="backq" data-back>← Todas as dúvidas</button>
+      <div class="qhead${q.resolved_at ? ' done' : ''}" id="m${q.id}"><div class="h">${who(q.user_id)}<span>${fmtTime(q.created_at)}</span>${q.resolved_at ? '<span class="ok">✅ Resolvida</span>' : ''}</div><div class="b">${esc(q.body)}</div>${acts(q)}${tool}</div>
+      <div class="replies" id="reps">${(reps || []).length ? reps.map(row).join('') : '<div class="chat-empty small">Ainda sem respostas.</div>'}</div>`;
+    if (q.resolved_at) compose('Esta dúvida está resolvida. Se precisares, reabre-a ou escreve uma nova.');
+    else compose('Responde a esta dúvida', (body) => sb.from('messages').insert({ channel: 'duvidas', parent_id: id, body }));
+    toBottom();
+  }
+
+  function render() {
+    $$('.chans button').forEach((b) => { b.classList.toggle('on', b.dataset.ch === cur); b.setAttribute('aria-selected', b.dataset.ch === cur); });
+    if (cur === 'duvidas') duvList(); else openChannel(cur);
+  }
+  function go(ch) {
+    cur = ch; store.set('dd_ch', ch); unread.delete(ch);
+    $(`.chans [data-ch="${ch}"] .dot`)?.remove();
+    if (ch === 'duvidas') { duv.mode = 'list'; duv.filter = 'abertas'; }
+    render();
+  }
+  $$('.chans button').forEach((b) => b.addEventListener('click', () => go(b.dataset.ch)));
+
   box.addEventListener('click', async (e) => {
-    const d = e.target.closest('[data-del]'), r = e.target.closest('[data-rep]'), bn = e.target.closest('[data-ban]');
+    const t = e.target;
+    const f = t.closest('[data-f]'); if (f) { duv.filter = f.dataset.f; duvList(); return; }
+    const q = t.closest('[data-q]'); if (q) { duvThread(Number(q.dataset.q)); return; }
+    if (t.closest('[data-back]')) { duvList(); return; }
+    const rs = t.closest('[data-res]');
+    if (rs) {
+      const done = rs.dataset.res === '1';
+      const { error } = await sb.from('messages').update({ resolved_at: done ? new Date().toISOString() : null }).eq('id', duv.id);
+      if (error) alert('Não foi possível alterar a dúvida.'); else duvThread(duv.id);
+      return;
+    }
+    const d = t.closest('[data-del]'), r = t.closest('[data-rep]'), bn = t.closest('[data-ban]');
     if (d && confirm('Apagar esta mensagem?')) {
       const { error } = await sb.from('messages').update({ deleted: true }).eq('id', d.dataset.del);
       if (error) alert('Não foi possível apagar.');
+      else if (cur === 'duvidas' && duv.mode === 'thread' && Number(d.dataset.del) === duv.id) duvList();
     }
     if (r && confirm('Denunciar esta mensagem? A Dani vai analisá-la.')) {
       const { error } = await sb.from('reports').insert({ message_id: Number(r.dataset.rep) });
@@ -351,24 +427,38 @@ async function sala(user) {
     }
   });
 
+  // ---- tempo real ----
+  let listTimer;
+  const refreshList = () => { clearTimeout(listTimer); listTimer = setTimeout(() => { if (cur === 'duvidas' && duv.mode === 'list') duvList(); }, 400); };
   sb.channel('clube-mensagens')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, async (pl) => {
-      const m = pl.new;
-      if (!m || !m.id) return;
+      const m = pl.new; if (!m || !m.id) return;
+      if (m.channel !== cur) { if (pl.eventType === 'INSERT') { unread.add(m.channel); dot(m.channel); } return; }
+      if (cur === 'duvidas') {
+        if (duv.mode === 'list') { refreshList(); return; }
+        if (pl.eventType === 'UPDATE' && m.id === duv.id) { duvThread(duv.id); return; }
+        if (m.parent_id !== duv.id) return;
+        if (pl.eventType === 'INSERT') {
+          await loadNames([m.user_id]);
+          const stick = atBottom() || m.user_id === user.id;
+          $('#reps .chat-empty')?.remove();
+          $('#reps')?.insertAdjacentHTML('beforeend', row(m));
+          if (stick) toBottom();
+        } else { const el = $('#m' + m.id); if (el) el.outerHTML = row(m); }
+        return;
+      }
+      if (m.parent_id) return;
       if (pl.eventType === 'INSERT') {
-        if (m.channel !== cur) { unread.add(m.channel); const b = $(`.chans [data-ch="${m.channel}"]`); if (b && !b.querySelector('.dot')) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>'); return; }
         await loadNames([m.user_id]);
         const stick = atBottom() || m.user_id === user.id;
         $('.chat-empty', box)?.remove();
         box.insertAdjacentHTML('beforeend', row(m));
         if (stick) toBottom();
-      } else if (pl.eventType === 'UPDATE') {
-        const el = $('#m' + m.id); if (el) el.outerHTML = row(m);
-      }
+      } else { const el = $('#m' + m.id); if (el) el.outerHTML = row(m); }
     })
     .subscribe();
 
-  open(cur);
+  render();
 }
 
 function askName(root, user, done) {
@@ -381,6 +471,77 @@ function askName(root, user, done) {
     if (error) { $('#nmsg').className = 'msg err'; $('#nmsg').textContent = 'Não foi possível guardar. Tenta de novo.'; return; }
     done();
   });
+}
+
+// ---------- progresso de leitura (guardado na conta) ----------
+const progressBest = {};
+let progressTimer;
+function saveProgress(slug, pc) {
+  const v = Math.round(pc);
+  if (!sb || !slug || v <= (progressBest[slug] ?? -1)) return;
+  if (progressBest[slug] === undefined) progressBest[slug] = 0;
+  if (v < progressBest[slug] + 5 && v < 100) return;
+  progressBest[slug] = v;
+  clearTimeout(progressTimer);
+  progressTimer = setTimeout(async () => {
+    const { data } = await sb.from('reading_progress').select('pct').eq('product_slug', slug).maybeSingle();
+    if (data && data.pct >= v) { progressBest[slug] = data.pct; return; }
+    await sb.from('reading_progress').upsert({ product_slug: slug, pct: v, updated_at: new Date().toISOString() });
+  }, 800);
+}
+
+// ---------- a minha conta ----------
+async function conta(user) {
+  const root = $('#conta'); if (!root) return;
+  if (!user) { location.replace('/entrar/?depois=/conta/'); return; }
+  const [owned, { data: prods }, { data: prog }, { data: prof }, { data: subs }] = await Promise.all([
+    ownedSlugs(user),
+    sb.from('products').select('slug,title,kind,is_free,sort').order('sort'),
+    sb.from('reading_progress').select('product_slug,pct'),
+    sb.from('profiles').select('display_name').eq('user_id', user.id).maybeSingle(),
+    sb.from('subscriptions').select('*').order('created_at', { ascending: false }).limit(1),
+  ]);
+  const pmap = new Map((prog || []).map((x) => [x.product_slug, x.pct]));
+  const mine = (prods || []).filter((p) => owned.has(p.slug) && p.kind === 'produto' && (!p.is_free || pmap.has(p.slug)));
+  const sub = (subs || [])[0];
+  const active = sub && ['active', 'trialing', 'past_due'].includes(sub.status) && (!sub.current_period_end || Date.parse(sub.current_period_end) > Date.now());
+  const hello = prof?.display_name || user.email.split('@')[0];
+  const items = mine.length ? mine.map((p) => {
+    const pc = pmap.get(p.slug) || 0;
+    const label = pc >= 100 ? 'Concluído ✅' : pc > 0 ? `${pc}% lido` : 'Por começar';
+    return `<a class="mine" href="/ler/?p=${esc(p.slug)}"><div class="mt"><b>${esc(p.title)}</b><span>${label}</span></div><div class="pbar"><i style="width:${pc}%"></i></div><span class="go">${pc > 0 && pc < 100 ? 'Continuar' : 'Abrir'}</span></a>`;
+  }).join('') : '<p class="note">Ainda não tens guias. <a href="/produtos/">Ver os produtos</a></p>';
+  const club = active
+    ? `<p>${sub.cancel_at_period_end ? `A tua subscrição termina a ${fmtDate(sub.current_period_end)}.` : `Plano ${sub.plan === 'anual' ? 'anual' : 'mensal'} ativo. Renova a ${fmtDate(sub.current_period_end)}.`}</p><a class="btn p" href="/clube/sala/">Entrar na sala</a>`
+    : `<p>Ainda não fazes parte do Clube.</p><a class="btn" href="/clube/">Conhecer o Clube</a>`;
+  root.innerHTML = `
+    <div class="ey">A minha conta</div><h1 style="margin-top:8px">Olá, <span class="it">${esc(hello)}</span></h1>
+    <section class="csec"><h2>Os meus guias</h2><div class="mines">${items}</div></section>
+    <section class="csec"><h2>Clube</h2>${club}</section>
+    <section class="csec"><h2>Os meus dados</h2>
+      <label>Email</label><div class="ro">${esc(user.email)}</div>
+      <form id="pname"><label for="dname">Nome que aparece no Clube</label><div class="inl"><input id="dname" maxlength="30" value="${esc(prof?.display_name || '')}" placeholder="O teu nome"><button class="btn" type="submit">Guardar</button></div><div id="pmsg" class="msg" role="status"></div></form>
+    </section>
+    <section class="csec"><button class="btn" type="button" id="out" style="width:100%">Sair da conta</button></section>
+    <section class="csec danger"><h2>Eliminar conta</h2><p class="note">Apagamos a tua conta, o acesso aos guias e as tuas mensagens no Clube. Se tiveres subscrição, termina já e não voltas a ser cobrado. Não dá para desfazer.</p><button class="btn" type="button" id="delgo">Quero eliminar a minha conta</button><div id="delbox" hidden><label for="delc">Escreve ELIMINAR para confirmar</label><input id="delc" autocomplete="off"><button class="btn del" type="button" id="deldo">Eliminar para sempre</button><div id="dmsg" class="msg" role="status"></div></div></section>`;
+
+  $('#out').onclick = async () => { await sb.auth.signOut(); location.href = '/'; };
+  $('#pname').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = $('#dname').value.trim(), m = $('#pmsg');
+    if (v.length < 2) { m.className = 'msg err'; m.textContent = 'Escreve pelo menos 2 letras.'; return; }
+    const { error } = prof ? await sb.from('profiles').update({ display_name: v }).eq('user_id', user.id) : await sb.from('profiles').insert({ display_name: v });
+    m.className = 'msg ' + (error ? 'err' : 'ok'); m.textContent = error ? 'Não foi possível guardar.' : 'Nome guardado.';
+  });
+  $('#delgo').onclick = () => { $('#delbox').hidden = false; $('#delgo').hidden = true; $('#delc').focus(); };
+  $('#deldo').onclick = async () => {
+    const m = $('#dmsg');
+    if ($('#delc').value.trim() !== 'ELIMINAR') { m.className = 'msg err'; m.textContent = 'Escreve ELIMINAR, em maiúsculas.'; return; }
+    $('#deldo').disabled = true;
+    const r = await api('/api/conta/apagar', { confirm: 'ELIMINAR' });
+    if (r.ok) { await sb.auth.signOut(); location.href = '/?conta=eliminada'; return; }
+    $('#deldo').disabled = false; m.className = 'msg err'; m.textContent = 'Não foi possível eliminar. Tenta de novo ou contacta-nos.';
+  };
 }
 
 // ---------- administração (só a Dani) ----------
@@ -413,8 +574,7 @@ function admin(user) {
   const user = await getUser().catch(() => null);
   const acc = $('#acc');
   if (user && acc) {
-    acc.innerHTML = '<button class="btn" type="button" id="out">Sair</button>';
-    $('#out').onclick = async () => { await sb.auth.signOut(); location.href = '/'; };
+    acc.innerHTML = '<a class="btn" href="/conta/">A minha conta</a>';
   }
   const owned = await ownedSlugs(user).catch(() => new Set());
   $$('.card[data-slug]').forEach((c) => {
@@ -437,6 +597,7 @@ function admin(user) {
   thanks(user);
   clubePage(user);
   sala(user);
+  conta(user);
   animate();
 
   document.addEventListener('click', (e) => {
