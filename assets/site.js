@@ -181,6 +181,25 @@ async function reader(user) {
 }
 
 
+// ---------- obrigado (depois do pagamento) ----------
+async function thanks(user) {
+  const box = $('#thanks'); if (!box) return;
+  const slug = new URLSearchParams(location.search).get('p') || '';
+  const msg = $('#tmsg'), act = $('#tact');
+  if (!user) { msg.textContent = 'Entra com o email que usaste na compra para abrir o teu guia.'; act.innerHTML = `<a class="btn p" href="/entrar/?depois=${encodeURIComponent('/ler/?p=' + slug)}">Entrar</a>`; return; }
+  for (let i = 0; i < 12; i++) {
+    const { data: ok } = await sb.rpc('has_access', { p_slug: slug });
+    if (ok) {
+      msg.textContent = 'Está tudo pronto. O teu acesso já está ativo.';
+      act.innerHTML = slug.startsWith('pacote') ? '<a class="btn p" href="/ler/?p=sites-1-euro">Começar pelo ebook</a><a class="btn" href="/sites/">Ver todos os guias</a>' : `<a class="btn p" href="/ler/?p=${encodeURIComponent(slug)}">Abrir agora</a>`;
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 2500));
+  }
+  msg.textContent = 'O pagamento ainda está a ser confirmado. Assim que ficar, o guia aparece na página do produto. Podes fechar esta página.';
+  act.innerHTML = `<a class="btn" href="/produto/${encodeURIComponent(slug)}/">Ver o produto</a>`;
+}
+
 // ---------- administração (só a Dani) ----------
 function admin(user) {
   const up = $('#up'); if (!up) return;
@@ -232,6 +251,7 @@ function admin(user) {
   loginForm();
   reader(user);
   admin(user);
+  thanks(user);
   animate();
 
   document.addEventListener('click', (e) => {

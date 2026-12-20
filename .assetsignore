@@ -6,3 +6,6 @@ tools
 supabase
 README.md
 node_modules
+src
+.dev.vars
+.wrangler

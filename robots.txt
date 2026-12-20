@@ -3,4 +3,5 @@ Allow: /
 Disallow: /ler/
 Disallow: /entrar/
 Disallow: /admin/
+Disallow: /obrigado/
 Sitemap: https://danidigital.pt/sitemap.xml
