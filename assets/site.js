@@ -148,6 +148,22 @@ async function reader(user) {
   hs.forEach((h, i) => { h.id = 's' + i; });
   $('#toc').innerHTML = hs.map((h, i) => `<a href="#s${i}">${i + 1}. ${esc(h.textContent)}</a>`).join('');
   if (!hs.length) $('#toc').remove();
+  else {
+    const toc = $('#toc'), links = $$('#toc a'), bar = document.createElement('i');
+    bar.className = 'bar'; toc.append(bar);
+    links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); const y = hs[i].getBoundingClientRect().top + scrollY - 128; scrollTo({ top: y, behavior: 'smooth' }); }));
+    let cur = -1;
+    const spy = () => {
+      let k = 0;
+      hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) k = i; });
+      const ct = $('#ct').getBoundingClientRect();
+      bar.style.width = Math.min(100, Math.max(0, (160 - ct.top) / ct.height * 100)) + '%';
+      if (k === cur) return; cur = k;
+      links.forEach((a, i) => a.classList.toggle('on', i === k));
+      const a = links[k]; toc.scrollTo({ left: a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    addEventListener('scroll', spy, { passive: true }); spy();
+  }
   $$('#ct pre, #ct .g-mini-p, #ct .g-prompt').forEach((pre) => { const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Copiar'; b.style.marginTop = '8px'; b.onclick = () => navigator.clipboard?.writeText(pre.textContent).then(() => { b.textContent = 'Copiado'; }); pre.after(b); });
 }
 

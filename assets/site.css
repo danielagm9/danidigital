@@ -151,9 +151,12 @@ section{scroll-margin-top:80px}
 .read{max-width:720px;margin:0 auto;padding-block:40px 80px}
 .own{display:inline-flex;align-items:center;gap:6px;color:#17784F;font-weight:700;font-size:14px}
 .read h1{font-size:clamp(36px,5vw,52px);margin-top:10px}
-.toc{display:flex;gap:6px;overflow-x:auto;padding:14px 0;margin:24px 0 8px;border-block:1px solid var(--line)}
-.toc a{flex:none;text-decoration:none;font-weight:600;font-size:14px;color:var(--mut);padding:6px 10px;border-radius:8px}
-.toc a:hover{background:var(--paper);color:var(--ink)}
+.toc{position:sticky;top:66px;z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0 12px;margin:24px 0 8px;background:rgba(250,248,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;text-decoration:none;font-weight:600;font-size:14px;color:var(--mut);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;transition:background .2s,color .2s,border-color .2s}
+.toc a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.toc .bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .15s}
+.ct h2{scroll-margin-top:130px}
 .ct{font-size:18px;line-height:1.75}.ct h2{font-size:30px;margin:48px 0 10px}
 .ct .tip{background:var(--paper);border-left:3px solid var(--acc);border-radius:0 12px 12px 0;padding:14px 18px}
 .ct pre{background:var(--ink);color:#F3F1EC;border-radius:12px;padding:18px;white-space:pre-wrap;font:15px/1.6 ui-monospace,Menlo,monospace}
