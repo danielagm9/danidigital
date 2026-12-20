@@ -80,6 +80,18 @@ async function checkout(req, env, url) {
   const [p] = await pr.json();
   if (!p || p.is_free || p.price_cents <= 0 || p.kind === 'clube') return json({ error: 'product' }, 400);
 
+  // Nunca cobrar duas vezes o mesmo: o que já é teu não se compra outra vez,
+  // e num pacote pagas só a parte que ainda não tens.
+  const own = await ownedServer(env, user.id);
+  if (own.has(p.slug)) return json({ error: 'ja_tens' }, 409);
+  let amount = p.price_cents, label = p.title;
+  if (p.kind === 'pacote') {
+    const price = await packPrice(env, p, own);
+    if (price.missing === 0) return json({ error: 'ja_tens' }, 409);
+    amount = price.amount;
+    if (price.owned > 0) label = `${p.title} (desconto do que já tens)`;
+  }
+
   const site = env.SITE_URL || url.origin;
   const consentAt = new Date().toISOString();
   const s = await stripe(env, 'checkout/sessions', {
@@ -87,7 +99,7 @@ async function checkout(req, env, url) {
     locale: 'pt',
     customer_email: user.email,
     client_reference_id: user.id,
-    line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: p.price_cents, product_data: { name: p.title } } } },
+    line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: amount, product_data: { name: label } } } },
     metadata: { user_id: user.id, slug: p.slug, consent_at: consentAt },
     payment_intent_data: { metadata: { user_id: user.id, slug: p.slug } },
     success_url: `${site}/obrigado/?p=${p.slug}`,
@@ -249,4 +261,33 @@ async function deleteAccount(req, env) {
   const d = await fetch(`${env.SUPABASE_URL}/auth/v1/admin/users/${user.id}`, { method: 'DELETE', headers: { apikey: key, authorization: `Bearer ${key}` } });
   if (!d.ok) throw new Error(`Supabase auth ${d.status}: ${await d.text()}`);
   return json({ ok: true });
+}
+
+// ---------- o que a pessoa já tem (lido pelo servidor) ----------
+async function ownedServer(env, userId) {
+  const [b, i] = await Promise.all([
+    admin(env, `purchases?user_id=eq.${userId}&select=product_slug`).then((r) => r.json()),
+    admin(env, 'bundle_items?select=bundle_slug,product_slug').then((r) => r.json()),
+  ]);
+  const set = new Set();
+  for (const x of b || []) {
+    set.add(x.product_slug);
+    for (const it of i || []) if (it.bundle_slug === x.product_slug) set.add(it.product_slug);
+  }
+  return set;
+}
+
+// Preço de um pacote para esta pessoa: tira a parte proporcional dos guias que já tem.
+// Exemplo: pacote 19 €, guias soltos somam 29,40 €; quem já tem 9,90 € em guias paga 19 × (1 − 9,90/29,40).
+async function packPrice(env, pack, own) {
+  const items = await admin(env, `bundle_items?bundle_slug=eq.${pack.slug}&select=product_slug`).then((r) => r.json());
+  const slugs = (items || []).map((x) => x.product_slug);
+  if (!slugs.length) return { amount: pack.price_cents, owned: 0, missing: 1 };
+  const prods = await admin(env, `products?slug=in.(${slugs.map(encodeURIComponent).join(',')})&select=slug,price_cents`).then((r) => r.json());
+  const total = (prods || []).reduce((a, x) => a + x.price_cents, 0);
+  const have = (prods || []).filter((x) => own.has(x.slug)).reduce((a, x) => a + x.price_cents, 0);
+  const missing = (prods || []).filter((x) => !own.has(x.slug)).length;
+  if (!total || !have) return { amount: pack.price_cents, owned: 0, missing };
+  const amount = Math.max(100, Math.round(pack.price_cents * (1 - have / total)));
+  return { amount, owned: have, missing };
 }

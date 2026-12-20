@@ -294,3 +294,6 @@ section{scroll-margin-top:80px}
 .next-art b{display:block;font-size:19px;margin:6px 0 4px;line-height:1.25}
 .next-art .note{font-size:15px}
 .cta-box .acts{margin-top:4px}
+
+.pack-note{background:var(--tint);border:1px solid #BFE3D3;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin-bottom:10px}
+.pack-note b{display:block;color:var(--acc2);margin-bottom:2px}

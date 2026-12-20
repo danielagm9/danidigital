@@ -99,6 +99,7 @@ async function buy(slug, btn) {
   try {
     const { data: { session } } = await sb.auth.getSession();
     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${session.access_token}` }, body: JSON.stringify({ slug, consent: true }) });
+    if (r.status === 409) { alert('Já tens tudo o que este produto inclui. Encontra-o em A minha conta.'); location.href = '/conta/'; return; }
     if (!r.ok) throw new Error(r.status === 404 ? 'Os pagamentos abrem em breve.' : 'Não foi possível abrir o pagamento. Tenta de novo.');
     location.href = (await r.json()).url;
   } catch (err) { alert(err.message); btn.disabled = false; }
@@ -544,6 +545,32 @@ async function conta(user) {
   };
 }
 
+// ---------- pacote: preço para quem já tem alguns guias ----------
+async function packNotice(slug, owned) {
+  const { data: items } = await sb.from('bundle_items').select('product_slug').eq('bundle_slug', slug);
+  if (!items || !items.length) return;
+  const slugs = items.map((x) => x.product_slug);
+  const [{ data: prods }, { data: pack }] = await Promise.all([
+    sb.from('products').select('slug,title,price_cents').in('slug', slugs),
+    sb.from('products').select('price_cents').eq('slug', slug).maybeSingle(),
+  ]);
+  const total = (prods || []).reduce((a, x) => a + x.price_cents, 0);
+  const mine = (prods || []).filter((x) => owned.has(x.slug));
+  if (!mine.length || !total || !pack) return;
+  const have = mine.reduce((a, x) => a + x.price_cents, 0);
+  const box = $('.buy'); if (!box) return;
+  const eur = (c) => (c / 100).toLocaleString('pt-PT', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+  const list = mine.map((x) => esc(x.title)).join(', ');
+  if (mine.length === prods.length) {
+    box.innerHTML = `<div class="price" style="font-size:22px">Já tens tudo</div><p class="note" style="margin:0">Todos os guias deste pacote já são teus. Encontra-os em <a href="/conta/">A minha conta</a>.</p>`;
+    return;
+  }
+  const amount = Math.max(100, Math.round(pack.price_cents * (1 - have / total)));
+  box.insertAdjacentHTML('afterbegin', `<div class="pack-note"><b>Já tens ${mine.length} ${mine.length === 1 ? 'destes produtos' : 'destes produtos'}</b><span>${list}. Não pagas outra vez por eles: o preço do pacote baixa para ti.</span></div>`);
+  const pr = $('.price', box); if (pr) pr.innerHTML = `<s style="font-size:.55em;color:var(--mut);font-weight:600">${eur(pack.price_cents)}</s> ${eur(amount)}`;
+  const b = $('[data-buy]', box); if (b) b.textContent = `Comprar por ${eur(amount)}`;
+}
+
 // ---------- administração (só a Dani) ----------
 function admin(user) {
   const up = $('#up'); if (!up) return;
@@ -586,6 +613,7 @@ function admin(user) {
     }
   });
   const pp = $('.prodpage');
+  if (pp && user && !owned.has(pp.dataset.product)) packNotice(pp.dataset.product, owned).catch(() => {});
   if (pp && owned.has(pp.dataset.product)) {
     pp.classList.add('is-owned');
     $$('[data-cta]').forEach((a) => { a.textContent = 'Abrir o guia'; a.href = '/ler/?p=' + encodeURIComponent(pp.dataset.product); a.removeAttribute('data-go'); });
