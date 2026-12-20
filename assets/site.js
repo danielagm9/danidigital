@@ -222,8 +222,9 @@ async function subscribe(plan, btn) {
 
 async function clubePage(user) {
   const box = $('#aderir'); if (!box || !user || !sb) return;
-  const { data: member } = await sb.rpc('is_member');
-  if (member) { box.hidden = true; $('#membro').hidden = false; }
+  const { data } = await sb.from('subscriptions').select('status,current_period_end');
+  const active = (data || []).some((x) => ['active', 'trialing', 'past_due'].includes(x.status) && (!x.current_period_end || Date.parse(x.current_period_end) > Date.now()));
+  if (active) { box.hidden = true; $('#membro').hidden = false; }
 }
 
 // ---------- Clube: a sala ----------
