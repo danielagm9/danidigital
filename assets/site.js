@@ -211,7 +211,10 @@ function admin(user) {
     }
   });
   const pp = $('.prodpage');
-  if (pp && owned.has(pp.dataset.product)) pp.classList.add('is-owned');
+  if (pp && owned.has(pp.dataset.product)) {
+    pp.classList.add('is-owned');
+    $$('[data-cta]').forEach((a) => { a.textContent = 'Abrir o guia'; a.href = '/ler/?p=' + encodeURIComponent(pp.dataset.product); a.removeAttribute('data-go'); });
+  }
   quiz(user);
   loginForm();
   reader(user);

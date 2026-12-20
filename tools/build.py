@@ -270,10 +270,10 @@ def produto(p):
         bonus = '<div class="inc"><b>Inclui os bónus</b><br>' + '<br>'.join(f'{e(BY[b]["title"])}, vendido a {eur(BY[b]["price"])}' for b in p['bonus']) + '</div>'
     if p['free']:
         side = f'<div class="buy"><div class="price" style="color:var(--acc)">Grátis</div><p class="note" style="margin:0">Cria a tua conta com o email para ler. Sem palavra-passe, sem cartão.</p><a class="btn p" href="/entrar/?depois=/ler/?p={s}">Entrar e ler grátis</a></div>'
-        cta = f'<a class="btn p" href="/entrar/?depois=/ler/?p={s}">Ler grátis</a>'
+        cta = f'<a class="btn p" data-cta href="/entrar/?depois=/ler/?p={s}">Ler grátis</a>'
     else:
         side = buy_box(s, p['price'], 'Pagamento único', bonus)
-        cta = f'<a class="btn p" href="#comprar" data-go="comprar">Quero por {eur(p["price"])}</a>'
+        cta = f'<a class="btn p" data-cta href="#comprar" data-go="comprar">Quero por {eur(p["price"])}</a>'
     owned = f'<div class="owned-box"><b>Já é teu</b><p class="note" style="margin:0">Abre quando quiseres, no telemóvel ou no computador.</p><a class="btn p" href="/ler/?p={s}">Abrir o guia</a></div>'
     sub = '' if c['hook'].startswith(p['sub'][:20]) else f'<p class="sub">{e(p["sub"])}</p>'
     steps = ''.join(f'<div><b>{e(l)}</b></div>' for l in p['learn'])
