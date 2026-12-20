@@ -146,12 +146,14 @@ async function reader(user) {
   $('#ct').innerHTML = c.body_html; // conteúdo escrito pela Dani, guardado na base de dados
   const hs = $$('#ct h2');
   hs.forEach((h, i) => { h.id = 's' + i; });
-  $('#toc').innerHTML = hs.map((h, i) => `<a href="#s${i}">${i + 1}. ${esc(h.textContent)}</a>`).join('');
   if (!hs.length) $('#toc').remove();
   else {
-    const toc = $('#toc'), links = $$('#toc a'), bar = document.createElement('i');
-    bar.className = 'bar'; toc.append(bar);
-    links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); const y = hs[i].getBoundingClientRect().top + scrollY - 128; scrollTo({ top: y, behavior: 'smooth' }); }));
+    const toc = $('#toc'), N = hs.length;
+    toc.innerHTML = `<button class="toc-btn" type="button" aria-expanded="false"><span class="n">1/${N}</span><span class="t"></span><span class="i">Índice ▾</span></button><div class="toc-list">${hs.map((h, i) => `<a href="#s${i}">${i + 1}. ${esc(h.textContent)}</a>`).join('')}</div><i class="bar"></i>`;
+    const btn = $('.toc-btn', toc), links = $$('.toc-list a', toc), bar = $('.bar', toc);
+    const close = () => { toc.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); $('.i', btn).textContent = 'Índice ▾'; };
+    btn.addEventListener('click', () => { const o = toc.classList.toggle('open'); btn.setAttribute('aria-expanded', o); $('.i', btn).textContent = o ? 'Fechar ▴' : 'Índice ▾'; });
+    links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); close(); const y = hs[i].getBoundingClientRect().top + scrollY - 128; scrollTo({ top: y, behavior: 'smooth' }); }));
     let cur = -1;
     const spy = () => {
       let k = 0;
@@ -160,7 +162,7 @@ async function reader(user) {
       bar.style.width = Math.min(100, Math.max(0, (160 - ct.top) / ct.height * 100)) + '%';
       if (k === cur) return; cur = k;
       links.forEach((a, i) => a.classList.toggle('on', i === k));
-      const a = links[k]; toc.scrollTo({ left: a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      $('.n', btn).textContent = `${k + 1}/${N}`; $('.t', btn).textContent = hs[k].textContent;
     };
     addEventListener('scroll', spy, { passive: true }); spy();
   }
