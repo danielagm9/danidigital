@@ -200,6 +200,188 @@ async function thanks(user) {
   act.innerHTML = `<a class="btn" href="/produto/${encodeURIComponent(slug)}/">Ver o produto</a>`;
 }
 
+// ---------- Clube: aderir ----------
+async function api(path, body) {
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${session?.access_token || ''}` }, body: JSON.stringify(body || {}) });
+  let data = {}; try { data = await r.json(); } catch {}
+  return { ok: r.ok, status: r.status, data };
+}
+
+async function subscribe(plan, btn) {
+  const user = await getUser();
+  if (!user) { location.href = '/entrar/?depois=' + encodeURIComponent('/clube/#planos'); return; }
+  btn.disabled = true;
+  const r = await api('/api/clube/checkout', { plan, consent: true });
+  if (r.ok && r.data.url) { location.href = r.data.url; return; }
+  const m = { ja_membro: 'Já fazes parte do Clube. Vou abrir a sala.', sem_compra: 'Esta oferta é para quem já comprou um guia. Escolhe o plano mensal ou anual.', not_configured: 'As adesões abrem em breve.' }[r.data.error] || 'Não foi possível abrir o pagamento. Tenta de novo.';
+  alert(m);
+  if (r.data.error === 'ja_membro') location.href = '/clube/sala/';
+  btn.disabled = false;
+}
+
+async function clubePage(user) {
+  const box = $('#aderir'); if (!box || !user || !sb) return;
+  const { data: member } = await sb.rpc('is_member');
+  if (member) { box.hidden = true; $('#membro').hidden = false; }
+}
+
+// ---------- Clube: a sala ----------
+const CHANS = [['geral', 'Geral'], ['duvidas', 'Dúvidas'], ['vitorias', 'Vitórias'], ['anuncios', 'Anúncios']];
+const fmtDate = (iso) => new Date(iso).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtTime = (iso) => { const d = new Date(iso); const today = new Date().toDateString() === d.toDateString(); return today ? d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }); };
+
+async function sala(user) {
+  const root = $('#sala'); if (!root) return;
+  if (!user) { location.replace('/entrar/?depois=/clube/sala/'); return; }
+  const [{ data: member }, { data: subs }, { data: admins }, { data: prof }] = await Promise.all([
+    sb.rpc('is_member'),
+    sb.from('subscriptions').select('*').order('created_at', { ascending: false }).limit(1),
+    sb.rpc('club_admins'),
+    sb.from('profiles').select('display_name').eq('user_id', user.id).maybeSingle(),
+  ]);
+  const welcome = new URLSearchParams(location.search).has('bemvindo');
+  if (!member) {
+    if (welcome) { root.innerHTML = '<div class="box"><h1>Quase lá</h1><p class="note" style="font-size:16px;margin-top:10px">A confirmar a tua adesão. Esta página atualiza sozinha.</p></div>'; setTimeout(() => location.reload(), 3000); return; }
+    root.innerHTML = '<div class="box"><div class="ey">Clube Dani.digital_</div><h1 style="margin-top:8px">Ainda não tens <span class="it">subscrição ativa</span></h1><p class="note" style="font-size:16px;margin-top:10px">Escolhe um plano para entrares na sala e falares com a comunidade.</p><a class="btn p" href="/clube/#planos" style="margin-top:16px">Ver os planos</a></div>';
+    return;
+  }
+  const isAdmin = (admins || []).includes(user.id);
+  const adminSet = new Set(admins || []);
+  if (!prof) return askName(root, user, () => sala(user));
+
+  const sub = (subs || [])[0];
+  let statusHtml = isAdmin && !sub ? 'Entras como administradora.' : '';
+  if (sub) statusHtml = sub.cancel_at_period_end ? `Subscrição cancelada. Tens acesso até ${fmtDate(sub.current_period_end)}.` : `Plano ${sub.plan === 'anual' ? 'anual' : 'mensal'} ativo. Renova a ${fmtDate(sub.current_period_end)}.`;
+  root.innerHTML = `
+    <div class="substat"><span id="sst">${esc(statusHtml)}</span>${sub ? '<button type="button" id="sgo">Gerir subscrição</button>' : ''}</div>
+    <div class="subpanel" id="spanel" hidden></div>
+    <div class="chans" role="tablist">${CHANS.map(([k, n]) => `<button type="button" role="tab" data-ch="${k}">${n}</button>`).join('')}</div>
+    <div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div><div id="cbox"></div></div>
+    <p class="rules">Regras: respeito acima de tudo, sem publicidade nem spam, sem partilhar dados pessoais de ninguém. Mensagens que não cumpram são apagadas. Usa "Denunciar" se vires algo que não devia estar aqui.</p>`;
+
+  // gerir subscrição
+  $('#sgo')?.addEventListener('click', () => {
+    const p = $('#spanel'); p.hidden = !p.hidden; if (p.hidden) return;
+    p.innerHTML = sub.cancel_at_period_end
+      ? `<b>A tua subscrição termina a ${fmtDate(sub.current_period_end)}.</b><div>Se mudares de ideias, podes continuar sem perder nada.</div><button class="btn p" type="button" id="sres">Continuar no Clube</button>`
+      : `<b>Cancelar a subscrição</b><div>Manténs o acesso até ${fmtDate(sub.current_period_end)} e não voltas a ser cobrado. Se aderiste há menos de 14 dias e queres desistir com reembolso dos dias não usados, escreve para o email indicado nos <a href="/termos/">Termos</a>.</div><button class="btn" type="button" id="scan">Cancelar no fim do período</button>`;
+    $('#sres')?.addEventListener('click', () => changeSub('/api/clube/retomar'));
+    $('#scan')?.addEventListener('click', () => { if (confirm('Cancelar a subscrição? Manténs o acesso até ao fim do período pago.')) changeSub('/api/clube/cancelar'); });
+  });
+  async function changeSub(path) {
+    const r = await api(path);
+    if (r.ok) location.reload(); else alert('Não foi possível alterar a subscrição. Tenta de novo.');
+  }
+
+  // chat
+  const names = new Map([[user.id, prof.display_name]]);
+  const unread = new Set();
+  let cur = store.get('dd_ch') || 'geral';
+  if (!CHANS.some(([k]) => k === cur)) cur = 'geral';
+  const box = $('#msgs');
+
+  async function loadNames(ids) {
+    const miss = [...new Set(ids)].filter((i) => !names.has(i));
+    if (!miss.length) return;
+    const { data } = await sb.from('profiles').select('user_id,display_name').in('user_id', miss);
+    (data || []).forEach((p) => names.set(p.user_id, p.display_name));
+  }
+  function row(m) {
+    const mine = m.user_id === user.id;
+    const nm = names.get(m.user_id) || 'Membro';
+    const badge = adminSet.has(m.user_id) ? ' <span class="badge">Dani.digital_</span>' : '';
+    const acts = m.deleted ? '' : [
+      mine || isAdmin ? `<button type="button" data-del="${m.id}">Apagar</button>` : '',
+      !mine && !adminSet.has(m.user_id) ? `<button type="button" data-rep="${m.id}">Denunciar</button>` : '',
+      isAdmin && !mine && !adminSet.has(m.user_id) ? `<button type="button" data-ban="${m.user_id}">Bloquear</button>` : '',
+    ].join('');
+    return `<div class="cm${mine ? ' mine' : ''}" id="m${m.id}"><div class="h"><b>${esc(nm)}</b>${badge}<span>${fmtTime(m.created_at)}</span></div><div class="b${m.deleted ? ' del' : ''}">${m.deleted ? 'Mensagem apagada.' : esc(m.body)}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+  }
+  const atBottom = () => box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  const toBottom = () => { box.scrollTop = box.scrollHeight; };
+
+  function compose() {
+    const c = $('#cbox');
+    if (cur === 'anuncios' && !isAdmin) { c.innerHTML = '<div class="compose-note">Só a Dani escreve aqui. Fica atento às novidades.</div>'; return; }
+    c.innerHTML = `<form class="compose" id="cform"><textarea id="ctext" rows="1" maxlength="2000" placeholder="Escreve uma mensagem" aria-label="Mensagem"></textarea><button class="btn p" type="submit">Enviar</button></form>`;
+    const t = $('#ctext');
+    t.addEventListener('input', () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; });
+    $('#cform').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = t.value.trim(); if (!body) return;
+      const b = e.target.querySelector('button'); b.disabled = true;
+      const { error } = await sb.from('messages').insert({ channel: cur, body });
+      b.disabled = false;
+      if (error) { alert(error.message.includes('depressa') ? 'Estás a escrever muito depressa. Espera uns segundos.' : 'A mensagem não foi enviada. Tenta de novo.'); return; }
+      t.value = ''; t.style.height = 'auto'; t.focus();
+    });
+  }
+
+  async function open(ch) {
+    cur = ch; store.set('dd_ch', ch); unread.delete(ch);
+    $$('.chans button').forEach((b) => { b.classList.toggle('on', b.dataset.ch === ch); b.setAttribute('aria-selected', b.dataset.ch === ch); b.querySelector('.dot')?.remove(); });
+    [...unread].forEach((u) => { const b = $(`.chans [data-ch="${u}"]`); if (b && !b.querySelector('.dot')) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>'); });
+    box.innerHTML = '<div class="chat-empty">A carregar…</div>';
+    compose();
+    const { data } = await sb.from('messages').select('*').eq('channel', ch).order('created_at', { ascending: false }).limit(60);
+    const list = (data || []).reverse();
+    await loadNames(list.map((m) => m.user_id));
+    if (cur !== ch) return;
+    const empty = { geral: 'Ainda ninguém escreveu. Diz olá e conta o que estás a construir.', duvidas: 'Tens uma dúvida? Escreve-a aqui, com o máximo de pormenor.', vitorias: 'Conseguiste um cliente, publicaste um site, fizeste uma venda? Partilha aqui.', anuncios: 'As novidades da Dani aparecem aqui.' }[ch];
+    box.innerHTML = list.length ? list.map(row).join('') : `<div class="chat-empty">${empty}</div>`;
+    toBottom();
+  }
+
+  $$('.chans button').forEach((b) => b.addEventListener('click', () => open(b.dataset.ch)));
+  box.addEventListener('click', async (e) => {
+    const d = e.target.closest('[data-del]'), r = e.target.closest('[data-rep]'), bn = e.target.closest('[data-ban]');
+    if (d && confirm('Apagar esta mensagem?')) {
+      const { error } = await sb.from('messages').update({ deleted: true }).eq('id', d.dataset.del);
+      if (error) alert('Não foi possível apagar.');
+    }
+    if (r && confirm('Denunciar esta mensagem? A Dani vai analisá-la.')) {
+      const { error } = await sb.from('reports').insert({ message_id: Number(r.dataset.rep) });
+      alert(error && !String(error.code).includes('23505') ? 'Não foi possível enviar a denúncia.' : 'Obrigada. A denúncia foi enviada.');
+    }
+    if (bn && confirm('Bloquear esta pessoa? Deixa de poder escrever no Clube.')) {
+      const { error } = await sb.from('bans').insert({ user_id: bn.dataset.ban });
+      alert(error && !String(error.code).includes('23505') ? 'Não foi possível bloquear.' : 'Pessoa bloqueada.');
+    }
+  });
+
+  sb.channel('clube-mensagens')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, async (pl) => {
+      const m = pl.new;
+      if (!m || !m.id) return;
+      if (pl.eventType === 'INSERT') {
+        if (m.channel !== cur) { unread.add(m.channel); const b = $(`.chans [data-ch="${m.channel}"]`); if (b && !b.querySelector('.dot')) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>'); return; }
+        await loadNames([m.user_id]);
+        const stick = atBottom() || m.user_id === user.id;
+        $('.chat-empty', box)?.remove();
+        box.insertAdjacentHTML('beforeend', row(m));
+        if (stick) toBottom();
+      } else if (pl.eventType === 'UPDATE') {
+        const el = $('#m' + m.id); if (el) el.outerHTML = row(m);
+      }
+    })
+    .subscribe();
+
+  open(cur);
+}
+
+function askName(root, user, done) {
+  root.innerHTML = `<div class="box"><div class="ey">Bem-vindo ao Clube</div><h1 style="margin-top:8px">Como queres <span class="it">aparecer?</span></h1><p class="note" style="font-size:16px;margin-top:10px">Este é o nome que os outros membros veem no chat. Pode ser só o primeiro nome.</p><form id="nform"><label for="nname">O teu nome</label><input id="nname" maxlength="30" required autocomplete="given-name" placeholder="Por exemplo, Ana"><button class="btn p" type="submit" style="width:100%;margin-top:16px">Entrar na sala</button></form><div id="nmsg" class="msg" role="status"></div></div>`;
+  $('#nform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = $('#nname').value.trim();
+    if (v.length < 2) { $('#nmsg').className = 'msg err'; $('#nmsg').textContent = 'Escreve pelo menos 2 letras.'; return; }
+    const { error } = await sb.from('profiles').insert({ display_name: v });
+    if (error) { $('#nmsg').className = 'msg err'; $('#nmsg').textContent = 'Não foi possível guardar. Tenta de novo.'; return; }
+    done();
+  });
+}
+
 // ---------- administração (só a Dani) ----------
 function admin(user) {
   const up = $('#up'); if (!up) return;
@@ -252,15 +434,19 @@ function admin(user) {
   reader(user);
   admin(user);
   thanks(user);
+  clubePage(user);
+  sala(user);
   animate();
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go],[data-buy]'); if (!t) return;
+    const t = e.target.closest('[data-go],[data-buy],[data-sub]'); if (!t) return;
     if (t.dataset.go) { if (goTo(t.dataset.go)) e.preventDefault(); }
     else if (t.dataset.buy) buy(t.dataset.buy, t);
+    else if (t.dataset.sub) subscribe(t.dataset.sub, t);
   });
   document.addEventListener('change', (e) => {
     if (e.target.classList.contains('ci')) e.target.closest('.buy').querySelector('[data-buy]').disabled = !e.target.checked;
+    if (e.target.classList.contains('ci-sub')) $$('[data-sub]').forEach((b) => { b.disabled = !e.target.checked; });
   });
   if (location.hash) setTimeout(() => goTo(location.hash.slice(1)), 300);
 

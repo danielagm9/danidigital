@@ -4,4 +4,5 @@ Disallow: /ler/
 Disallow: /entrar/
 Disallow: /admin/
 Disallow: /obrigado/
+Disallow: /clube/sala/
 Sitemap: https://danidigital.pt/sitemap.xml

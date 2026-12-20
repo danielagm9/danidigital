@@ -11,6 +11,9 @@ export default {
     try {
       if (url.pathname === '/api/checkout' && req.method === 'POST') return await checkout(req, env, url);
       if (url.pathname === '/api/stripe-webhook' && req.method === 'POST') return await webhook(req, env);
+      if (url.pathname === '/api/clube/checkout' && req.method === 'POST') return await clubCheckout(req, env, url);
+      if (url.pathname === '/api/clube/cancelar' && req.method === 'POST') return await clubCancel(req, env, true);
+      if (url.pathname === '/api/clube/retomar' && req.method === 'POST') return await clubCancel(req, env, false);
       if (url.pathname === '/api/estado') return json({ servidor: 'ok', stripe: !!env.STRIPE_SECRET_KEY, stripe_teste: String(env.STRIPE_SECRET_KEY || '').trim().startsWith('sk_test_'), stripe_tipo: (String(env.STRIPE_SECRET_KEY || '').trim().match(/^(sk|pk|rk|whsec)_(test|live)?_?/) || ['outro'])[0], supabase_tipo: (String(env.SUPABASE_SERVICE_KEY || '').trim().match(/^sb_(secret|publishable)_/) || [env.SUPABASE_SERVICE_KEY ? 'outro' : 'nenhum'])[0], webhook: !!env.STRIPE_WEBHOOK_SECRET, supabase: !!env.SUPABASE_SERVICE_KEY });
       if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
       return env.ASSETS.fetch(req);
@@ -57,6 +60,11 @@ async function stripe(env, path, body) {
   return data;
 }
 
+async function stripeGet(env, path) {
+  const r = await fetch(`https://api.stripe.com/v1/${path}`, { headers: { authorization: `Bearer ${String(env.STRIPE_SECRET_KEY).trim()}` } });
+  return { ok: r.ok, status: r.status, data: await r.json() };
+}
+
 // ---------- 1. Abrir o pagamento ----------
 async function checkout(req, env, url) {
   if (!env.STRIPE_SECRET_KEY || !env.SUPABASE_SERVICE_KEY) return json({ error: 'not_configured' }, 404);
@@ -92,9 +100,16 @@ async function webhook(req, env) {
   const raw = await req.text();
   if (!(await validSignature(raw, req.headers.get('stripe-signature') || '', env.STRIPE_WEBHOOK_SECRET))) return json({ error: 'signature' }, 400);
   const ev = JSON.parse(raw);
+  if (ev.type.startsWith('customer.subscription.')) return json(await saveSubscription(env, ev.data.object));
   const ok = ['checkout.session.completed', 'checkout.session.async_payment_succeeded'];
   if (!ok.includes(ev.type)) return json({ ignored: ev.type });
   const s = ev.data.object;
+  if (s.mode === 'subscription') {
+    if (!s.subscription) return json({ waiting: true });
+    const sub = await stripeGet(env, `subscriptions/${s.subscription}`);
+    if (!sub.ok) throw new Error('Stripe: subscrição não encontrada');
+    return json(await saveSubscription(env, sub.data));
+  }
   if (s.payment_status !== 'paid') return json({ waiting: true }); // Multibanco: só conta quando for pago
   const m = s.metadata || {};
   if (!m.user_id || !m.slug) return json({ error: 'metadata' }, 400);
@@ -118,3 +133,98 @@ async function validSignature(payload, header, secret) {
   return v1.some((x) => x.length === hex.length && timingSafe(x, hex));
 }
 function timingSafe(a, b) { let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+
+// ---------- 3. Clube: subscrição ----------
+const PLANS = {
+  mensal: { amount: 990, interval: 'month', name: 'Clube Dani.digital_ (mensal)' },
+  anual: { amount: 7900, interval: 'year', name: 'Clube Dani.digital_ (anual)' },
+  oferta: { amount: 990, interval: 'month', name: 'Clube Dani.digital_ (mensal)', coupon: 'clube-comprador' },
+};
+const ACTIVE = ['active', 'trialing', 'past_due'];
+
+async function currentSub(env, userId) {
+  const r = await admin(env, `subscriptions?user_id=eq.${userId}&select=*&order=created_at.desc`);
+  const rows = r.ok ? await r.json() : [];
+  const now = Date.now();
+  return { active: rows.find((x) => ACTIVE.includes(x.status) && (!x.current_period_end || Date.parse(x.current_period_end) > now)), customer: rows.find((x) => x.stripe_customer_id)?.stripe_customer_id };
+}
+
+async function ensureCoupon(env) {
+  const c = await stripeGet(env, 'coupons/clube-comprador');
+  if (c.ok) return;
+  await stripe(env, 'coupons', { id: 'clube-comprador', amount_off: 500, currency: 'eur', duration: 'once', name: 'Oferta para quem já tem um guia' });
+}
+
+async function clubCheckout(req, env, url) {
+  if (!env.STRIPE_SECRET_KEY || !env.SUPABASE_SERVICE_KEY) return json({ error: 'not_configured' }, 404);
+  const user = await getUser(req, env);
+  if (!user) return json({ error: 'login' }, 401);
+  const { plan, consent } = await req.json().catch(() => ({}));
+  const p = PLANS[plan];
+  if (!p) return json({ error: 'plan' }, 400);
+  if (consent !== true) return json({ error: 'consent' }, 400);
+  const { active, customer } = await currentSub(env, user.id);
+  if (active) return json({ error: 'ja_membro' }, 409);
+  if (p.coupon) {
+    const pr = await admin(env, `purchases?user_id=eq.${user.id}&select=id&limit=1`);
+    const bought = pr.ok ? await pr.json() : [];
+    if (!bought.length) return json({ error: 'sem_compra' }, 403);
+    await ensureCoupon(env);
+  }
+  const site = env.SITE_URL || url.origin;
+  const consentAt = new Date().toISOString();
+  const meta = { user_id: user.id, plan, consent_at: consentAt };
+  const body = {
+    mode: 'subscription',
+    locale: 'pt',
+    client_reference_id: user.id,
+    line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: p.amount, recurring: { interval: p.interval }, product_data: { name: p.name } } } },
+    metadata: meta,
+    subscription_data: { metadata: meta },
+    success_url: `${site}/clube/sala/?bemvindo=1`,
+    cancel_url: `${site}/clube/#planos`,
+  };
+  if (customer) body.customer = customer; else body.customer_email = user.email;
+  if (p.coupon) body.discounts = { 0: { coupon: p.coupon } };
+  const s = await stripe(env, 'checkout/sessions', body);
+  return json({ url: s.url });
+}
+
+async function clubCancel(req, env, cancel) {
+  if (!env.STRIPE_SECRET_KEY || !env.SUPABASE_SERVICE_KEY) return json({ error: 'not_configured' }, 404);
+  const user = await getUser(req, env);
+  if (!user) return json({ error: 'login' }, 401);
+  const { active } = await currentSub(env, user.id);
+  if (!active) return json({ error: 'sem_subscricao' }, 404);
+  const sub = await stripe(env, `subscriptions/${active.stripe_subscription_id}`, { cancel_at_period_end: cancel ? 'true' : 'false' });
+  await saveSubscription(env, sub);
+  return json({ ok: true, cancel_at_period_end: !!sub.cancel_at_period_end, ate: periodEnd(sub) });
+}
+
+function periodEnd(sub) {
+  const t = sub.current_period_end || sub.items?.data?.[0]?.current_period_end || sub.cancel_at;
+  return t ? new Date(t * 1000).toISOString() : null;
+}
+
+async function saveSubscription(env, sub) {
+  const m = sub.metadata || {};
+  if (!m.user_id) return { ignored: 'sem user_id' };
+  const row = {
+    stripe_subscription_id: sub.id,
+    user_id: m.user_id,
+    stripe_customer_id: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id,
+    plan: m.plan || null,
+    status: sub.status,
+    current_period_end: periodEnd(sub),
+    cancel_at_period_end: !!(sub.cancel_at_period_end || sub.cancel_at),
+    consent_at: m.consent_at || null,
+    updated_at: new Date().toISOString(),
+  };
+  const r = await admin(env, 'subscriptions?on_conflict=stripe_subscription_id', {
+    method: 'POST',
+    headers: { prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify(row),
+  });
+  if (!r.ok) throw new Error(`Supabase ${r.status}: ${await r.text()}`);
+  return { saved: 'subscription', status: sub.status };
+}
