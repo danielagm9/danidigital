@@ -21,6 +21,10 @@ PAGES = []  # para o sitemap
 
 e = lambda s: html.escape(str(s), quote=True)
 
+import hashlib
+def ver(f):
+    return hashlib.md5(open(os.path.join(ROOT, 'assets', f), 'rb').read()).hexdigest()[:8]
+
 def eur(c):
     if c == 0:
         return 'Grátis'
@@ -70,7 +74,7 @@ def page(path, title, desc, body, section='/', jsonld=None, noindex=False, extra
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={ver('site.css')}">
 {ld}{extra_head}
 </head>
 <body>
@@ -86,7 +90,7 @@ def page(path, title, desc, body, section='/', jsonld=None, noindex=False, extra
 <footer class="foot"><div class="w"><b style="color:#fff">Dani.digital_</b><span><a href="/blogue/">Blogue</a> · <a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a> · <a href="/cookies/">Cookies</a> · <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a></span><span>Produtos digitais para criar e vender online sem saber programar.</span></div></footer>
 <div class="ck" id="ck" hidden><p>Usamos apenas cookies essenciais, para manter a sessão e lembrar o questionário. <a href="/cookies/">Saber mais</a></p><button class="btn p" id="cko" type="button">Entendi</button></div>
 <script src="/assets/vendor/supabase.js"></script>
-<script type="module" src="/assets/site.js"></script>
+<script type="module" src="/assets/site.js?v={ver('site.js')}"></script>
 </body>
 </html>
 '''
@@ -354,7 +358,7 @@ def legais():
 # ---------------- ÁREA (entrar, ler) ----------------
 def area():
     page('/entrar/', 'Entrar | Dani.digital_', 'Entra na tua área com o teu email, sem palavra-passe.', '''<div class="w"><div class="box"><div class="ey">A tua área</div><h1 style="margin-top:8px">Entrar</h1><p class="note" style="margin:10px 0 0;font-size:16px">Sem palavra-passe. Escreve o teu email e enviamos-te um link para entrares.</p><form id="login" novalidate><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="o.teu@email.pt"><button class="btn p" type="submit" style="width:100%;margin-top:16px">Enviar link de entrada</button></form><div id="msg" class="msg" role="status" aria-live="polite"></div><p class="note" style="margin-top:18px">Se é a primeira vez, a tua conta é criada automaticamente. Ao entrar aceitas os <a href="/termos/">Termos</a> e a <a href="/privacidade/">Política de Privacidade</a>.</p></div></div>''', '/', noindex=True)
-    guide_head = '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/guide.css">'
+    guide_head = '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/guide.css?v=' + ver('guide.css') + '">'
     page('/ler/', 'A tua leitura | Dani.digital_', 'Os teus guias Dani.digital_.', '<div class="w"><article class="read" id="reader"><div class="empty">A carregar…</div></article></div>', '/', noindex=True, extra_head=guide_head)
     page('/admin/', 'Administração | Dani.digital_', 'Área de administração.', '''<div class="w"><div class="box" style="max-width:640px"><div class="ey">Só para a Dani</div><h1 style="margin-top:8px">Conteúdo dos guias</h1><p class="note" style="font-size:15px;margin-top:10px">Escolhe os ficheiros .html dos guias. Cada ficheiro tem o nome do produto, por exemplo sites-1-euro.html. O texto vai direto para a base de dados e nunca fica público.</p><label for="files">Ficheiros dos guias</label><input id="files" type="file" accept=".html,text/html" multiple style="font-size:16px;margin-top:6px"><button class="btn p" id="up" type="button" style="width:100%;margin-top:16px">Enviar para o site</button><div id="amsg" class="msg" role="status" aria-live="polite"></div><ul id="alist" class="note" style="font-size:14px;margin-top:14px;padding-left:18px"></ul></div></div>''', '/', noindex=True)
 
