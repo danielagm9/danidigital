@@ -304,6 +304,20 @@ def pacote():
          {"@context": "https://schema.org", "@type": "Product", "name": PACK['title'], "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "EUR"}})
 
 # ---------------- BLOGUE ----------------
+
+ART_NEXT_STEP = {
+    'Sites': ('/produto/sites-1-euro/', 'Conhecer o ebook Sites de 1 €', 'O caminho completo para criar sites simples e vendê-los a negócios da tua zona.'),
+    'Produtos': ('/produto/fase-0/', 'Ver as aulas grátis da Fase 0', 'Descobre o que as pessoas já procuram antes de criares o teu primeiro produto.'),
+    'Rendimento extra': ('/produtos/', 'Ver os guias', 'Escolhe por onde começar: sites para negócios ou produtos digitais.'),
+}
+def end_box(a):
+    pub = [x for x in A if x.get('body')]
+    i = next((k for k, x in enumerate(pub) if x['slug'] == a['slug']), 0)
+    nxt = pub[(i + 1) % len(pub)] if len(pub) > 1 else None
+    href, label, txt = ART_NEXT_STEP.get(a['cat'], ART_NEXT_STEP['Rendimento extra'])
+    nxt_html = f'<a class="next-art" href="/blogue/{nxt["slug"]}/"><span class="ey">Próximo artigo</span><b>{e(nxt["t"])}</b><span class="note">{e(nxt["d"])}</span></a>' if nxt else ''
+    return f'''<div class="cta-box"><b>E agora?</b><p>{e(txt)}</p><div class="acts"><a class="btn p" href="{href}">{label}</a><a class="btn" href="/#quiz" data-quiz-new hidden>Fazer o questionário</a><a class="btn" href="/#quiz" data-quiz-done hidden>Ver o meu caminho</a></div></div>{nxt_html}'''
+
 def blogue():
     items = []
     for a in A:
@@ -321,7 +335,7 @@ def blogue():
         body = a['body'].replace('href="#p-', 'href="/produto/').replace('"#p-', '"/produto/')
         import re
         body = re.sub(r'href="/produto/([a-z0-9-]+)"', r'href="/produto/\1/"', body)
-        art = f'''<div class="w"><article class="read"><a href="/blogue/" class="back">← Blogue</a><div class="ey" style="margin-top:18px">{e(a["cat"])} · {a["min"]} min de leitura</div><h1>{e(a["t"])}</h1><p class="note" style="font-size:18px">{e(a["d"])}</p><div class="author"><img src="/img/dani.jpg" alt="" width="40" height="40"><span><b>Dani</b> · Dani.digital_</span></div><div class="ct">{body}</div><div class="cta-box"><b>Queres ir mais longe?</b><p>Descobre por onde começar no teu caso, em 1 minuto.</p><a class="btn p" href="/#quiz">Fazer o questionário</a></div></article></div>'''
+        art = f'''<div class="w"><article class="read"><a href="/blogue/" class="back">← Blogue</a><div class="ey" style="margin-top:18px">{e(a["cat"])} · {a["min"]} min de leitura</div><h1>{e(a["t"])}</h1><p class="note" style="font-size:18px">{e(a["d"])}</p><div class="author"><img src="/img/dani.jpg" alt="" width="40" height="40"><span><b>Dani</b> · Dani.digital_</span></div><div class="ct">{body}</div>{end_box(a)}</article></div>'''
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a['t'], "description": a['d'], "inLanguage": "pt-PT", "author": {"@type": "Person", "name": "Dani"}, "publisher": {"@type": "Organization", "name": "Dani.digital_"}, "datePublished": today}
         page(f'/blogue/{a["slug"]}/', f'{a["t"]} | Dani.digital_', a['d'], art, '/blogue/', ld)
 

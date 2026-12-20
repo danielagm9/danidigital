@@ -591,6 +591,7 @@ function admin(user) {
     $$('[data-cta]').forEach((a) => { a.textContent = 'Abrir o guia'; a.href = '/ler/?p=' + encodeURIComponent(pp.dataset.product); a.removeAttribute('data-go'); });
   }
   quiz(user);
+  if (!user) { let done = false; try { done = !!JSON.parse(store.get('dd_quiz') || 'null')?.done; } catch {} $$(done ? '[data-quiz-done]' : '[data-quiz-new]').forEach((x) => { x.hidden = false; }); }
   loginForm();
   reader(user);
   admin(user);
