@@ -156,7 +156,9 @@ async function reader(user) {
       let k = 0;
       hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) k = i; });
       const ct = $('#ct').getBoundingClientRect();
-      bar.style.width = Math.min(100, Math.max(0, (160 - ct.top) / ct.height * 100)) + '%';
+      const pc = Math.min(100, Math.max(0, (160 - ct.top) / ct.height * 100));
+      bar.style.width = pc + '%';
+      $('.n', btn).style.setProperty('--p', pc + '%');
       if (k === cur) return; cur = k;
       $('.n', btn).textContent = `${k + 1}/${N}`; $('.t', btn).textContent = hs[k].textContent;
     };
