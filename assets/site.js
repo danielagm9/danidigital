@@ -158,15 +158,16 @@ async function reader(user) {
     let cur = -1;
     const spy = () => {
       const lim = H() + toc.offsetHeight + 20;
-      let k = 0;
-      hs.forEach((h, i) => { if (h.getBoundingClientRect().top < lim) k = i; });
       const ct = $('#ct').getBoundingClientRect();
       const span = Math.max(1, ct.height - (innerHeight - lim));
       const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 || ct.bottom <= innerHeight;
+      let k = 0;
+      hs.forEach((h, i) => { if (h.getBoundingClientRect().top < lim) k = i; });
+      if (end) k = N - 1;
       const pc = end ? 100 : Math.min(100, Math.max(0, (lim - ct.top) / span * 100));
       if (pc >= 100 && !toc.dataset.done) {
         toc.dataset.done = '1';
-        const ok = document.createElement('span'); ok.className = 'toc-ok'; ok.textContent = '✅'; ok.setAttribute('aria-label', 'Guia concluído');
+        const ok = document.createElement('span'); ok.className = 'toc-ok'; ok.textContent = '✅'; ok.setAttribute('aria-label', 'Guia concluído'); ok.style.left = ($('.n', btn).offsetWidth - 14) + 'px';
         btn.append(ok); setTimeout(() => ok.remove(), 1800);
       } else if (pc < 95) delete toc.dataset.done;
       bar.style.width = pc + '%';
