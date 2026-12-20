@@ -180,7 +180,7 @@ function admin(user) {
     up.disabled = true; list.innerHTML = '';
     let ok = 0;
     for (const f of files) {
-      const slug = f.name.replace(/\.html?$/i, '').trim();
+      const slug = f.name.replace(/\.html?$/i, '').replace(/\s*\(\d+\)\s*$/, '').replace(/\s*-\s*c[oó]pia.*$/i, '').trim().toLowerCase();
       const body_html = await f.text();
       const { error } = await sb.from('product_content').upsert({ product_slug: slug, body_html, updated_at: new Date().toISOString() });
       const li = document.createElement('li');
