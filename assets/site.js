@@ -134,7 +134,14 @@ async function reader(user) {
   if (!p) { r.innerHTML = '<div class="empty">Este produto não existe.</div>'; return; }
   document.title = p.title + ' | Dani.digital_';
   const { data: c } = await sb.from('product_content').select('body_html').eq('product_slug', slug).maybeSingle();
-  if (!c) { r.innerHTML = `<a href="/produto/${esc(slug)}/" class="back">← ${esc(p.title)}</a><h1>${esc(p.title)}</h1><div class="empty" style="margin-top:24px">Ainda não tens acesso a este guia. <a href="/produto/${esc(slug)}/#comprar">Desbloquear</a></div>`; return; }
+  if (!c) {
+    const { data: ok } = await sb.rpc('has_access', { p_slug: slug });
+    const msg = ok
+      ? 'Este guia já é teu e está a ser preparado. Assim que estiver pronto, aparece aqui. Vais receber um email.'
+      : `Ainda não tens acesso a este guia. <a href="/produto/${esc(slug)}/#comprar">Desbloquear</a>`;
+    r.innerHTML = `<a href="/produto/${esc(slug)}/" class="back">← ${esc(p.title)}</a><h1>${esc(p.title)}</h1><div class="empty" style="margin-top:24px">${msg}</div>`;
+    return;
+  }
   r.innerHTML = `<a href="/produto/${esc(slug)}/" class="back">← Página do produto</a><div style="margin-top:18px"><span class="own">✓ Tens acesso</span></div><h1>${esc(p.title)}</h1><p class="note" style="font-size:18px">${esc(p.subtitle || '')}</p><nav class="toc" id="toc" aria-label="Secções"></nav><div class="ct" id="ct"></div>`;
   $('#ct').innerHTML = c.body_html; // conteúdo escrito pela Dani, guardado na base de dados
   const hs = $$('#ct h2');
