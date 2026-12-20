@@ -1,1 +1,485 @@
-{"P":[{"slug":"amostra-sites","col":"sites","ic":"sites","title":"Sites de 1 €: amostra grátis","sub":"As primeiras páginas do ebook, para veres se é para ti.","price":0,"learn":["O que está em jogo para os negócios da tua zona","As 4 ferramentas grátis, explicadas como uma casa","Os 5 tipos de site que mais se vendem"],"bonus":[],"free":true},{"slug":"sites-1-euro","col":"sites","ic":"book","title":"Sites de 1 €","sub":"Cria sites sem saber programar e vende-os a negócios da tua zona.","price":490,"learn":["As 4 ferramentas grátis, explicadas como uma casa","Como usar a IA para criar o site por ti","Quanto cobrar, com 3 níveis de preço","As contas: quanto rendem as mensalidades","Checklist para o primeiro site"],"bonus":["calculadora","7-tipos"],"free":false},{"slug":"guia-construcao","col":"sites","ic":"guia","title":"Guia de construção","sub":"Ecrã a ecrã, do ficheiro ao site no ar com domínio próprio.","price":990,"learn":["Guardar o site no GitHub","Pô-lo no ar com a Cloudflare","Comprar e ligar o domínio","Resolver os problemas mais comuns","Um prompt para a IA te guiar passo a passo"],"bonus":[],"free":false},{"slug":"pack-prompts","col":"sites","ic":"prompt","title":"Pack de prompts","sub":"5 sites completos para copiar, mais o prompt de demonstração.","price":290,"learn":["A ficha do negócio para a IA não inventar","5 prompts de sites completos","O prompt de demonstração em minutos","Prompts para afinar e para pôr no ar"],"bonus":[],"free":false},{"slug":"prospecao","col":"sites","ic":"pin","title":"Prospeção de clientes","sub":"Onde estão os negócios que precisam de site e o que lhes dizer.","price":290,"learn":["As pesquisas que encontram negócios sem site","Como escolher os que têm mais hipóteses de dizer sim","A primeira mensagem, pronta a adaptar"],"bonus":[],"free":false},{"slug":"kit-venda","col":"sites","ic":"doc","title":"Kit de venda","sub":"Pacotes de preço, proposta e respostas às objeções.","price":390,"learn":["3 pacotes de preço prontos","Modelo de proposta","Respostas às objeções mais comuns","Como fechar e pedir indicações"],"bonus":[],"free":false},{"slug":"verificacao-final","col":"sites","ic":"shield","title":"Verificação Final","sub":"Segurança, Google, IAs e a lei, antes de entregares.","price":490,"learn":["As 6 áreas a verificar","O que a lei pede em Portugal","Como aparecer no Google e nas IAs","Uma checklist de 1 minuto"],"bonus":[],"free":false},{"slug":"fase-0","col":"produtos","ic":"key","title":"Código Inverso: Fase 0","sub":"As aulas grátis para descobrires o que as pessoas já procuram.","price":0,"learn":["Porque criar antes de pesquisar não resulta","Onde ver o que as pessoas procuram","O teu primeiro exercício"],"bonus":[],"free":true},{"slug":"20-ideias","col":"produtos","ic":"bulb","title":"20 Ideias de Infoprodutos","sub":"Ideias para começares hoje, organizadas por nicho.","price":0,"learn":["20 ideias por nicho","Como escolher a tua"],"bonus":[],"free":true},{"slug":"calculadora","col":"produtos","ic":"calc","title":"Calculadora do Preço Justo","sub":"Quanto cobrar sem ficar a perder.","price":490,"learn":["O teu custo por hora","O preço mínimo e o preço justo","Exemplos práticos"],"bonus":[],"free":false},{"slug":"7-tipos","col":"produtos","ic":"grid","title":"Os 7 Tipos de Infoprodutos","sub":"Qual o formato certo para a tua ideia.","price":390,"learn":["Os 7 formatos explicados","Quando usar cada um","Exemplos de cada tipo"],"bonus":[],"free":false},{"slug":"50-ideias","col":"produtos","ic":"bulb","title":"50 Ideias de Infoprodutos","sub":"Mais 50 ideias, com o público e o formato de cada uma.","price":490,"learn":["50 ideias organizadas por tema","Para quem é cada uma","O formato mais indicado"],"bonus":[],"free":false},{"slug":"ebook-48h","col":"produtos","ic":"clock","title":"Do Zero ao 1.º Ebook em 48h","sub":"O plano para criares e lançares o primeiro ebook num fim de semana.","price":900,"learn":["O plano hora a hora","Escrever com IA sem soar a IA","Pôr à venda no próprio dia"],"bonus":[],"free":false},{"slug":"codigo-inverso","col":"produtos","ic":"key","title":"Decifra o Código Inverso","sub":"O método completo para criar produtos que as pessoas já querem comprar.","price":4700,"learn":["As 5 chaves: persona, problema, produto, promessa, progresso","Validar antes de criar","Do primeiro produto à escada de valor"],"bonus":[],"free":false}],"CP":{"amostra-sites":{"hook":"Lê grátis e descobre se vender sites é para ti","pain":"Antes de gastares um cêntimo, vê como funciona: o que está em jogo, as ferramentas e os sites que mais se vendem.","who":["Queres perceber o negócio antes de comprar","Nunca criaste um site","Tens curiosidade, mas pouco tempo"]},"sites-1-euro":{"hook":"Cria sites sem saber programar e vende-os a negócios da tua zona","pain":"Na tua rua há negócios com 4,8 estrelas no Google e nenhum site. Quando alguém os procura, encontra a concorrência. Tu podes resolver isso, com ferramentas grátis e a IA a escrever o código.","who":["Não sabes programar","Queres um rendimento que se repete todos os meses","Tens só o telemóvel e algumas horas por semana"]},"guia-construcao":{"hook":"Do ficheiro no telemóvel ao site no ar, ecrã a ecrã","pain":"Saber o que fazer não chega quando o botão não aparece onde devia. Este guia mostra cada ecrã real, do GitHub ao domínio próprio.","who":["Já tens o site feito e não sabes pô-lo online","Bloqueias com termos técnicos","Queres fazer tudo sem pagar alojamento"]},"pack-prompts":{"hook":"5 sites completos, prontos a copiar para a IA","pain":"Pedir um site à IA e receber algo genérico é frustrante. Com a ficha do negócio e estes prompts, o resultado sai profissional à primeira.","who":["Queres resultados rápidos","Vais mostrar demonstrações a clientes","Não sabes o que pedir à IA"]},"prospecao":{"hook":"Descobre que negócios precisam de site e o que lhes dizer","pain":"O mais difícil não é criar o site. É encontrar quem o compre sem parecer vendedor insistente.","who":["Tens vergonha de abordar negócios","Não sabes onde procurar clientes","Queres uma mensagem pronta a adaptar"]},"kit-venda":{"hook":"Fecha o primeiro cliente sem baixar o preço","pain":"\"Quanto custa?\" e \"vou pensar\" são as frases que fazem perder vendas. Aqui tens pacotes, proposta e respostas prontas.","who":["Não sabes quanto cobrar","Ficas sem resposta às objeções","Queres parecer profissional desde o primeiro contacto"]},"verificacao-final":{"hook":"Entrega um site seguro, encontrado e dentro da lei","pain":"Um site que só \"abre\" não chega. Um erro de segurança ou um requisito legal esquecido pode custar-te o cliente.","who":["Vais entregar o teu primeiro site","Queres aparecer no Google e nas IAs","Não sabes o que a lei pede em Portugal"]},"fase-0":{"hook":"Descobre o que as pessoas já querem comprar, antes de criares","pain":"A maioria cria primeiro e procura compradores depois. É por isso que tantos produtos não vendem. Começa ao contrário, e grátis.","who":["Tens ideias mas não sabes qual escolher","Nunca criaste um produto digital","Queres começar sem gastar"]},"20-ideias":{"hook":"20 ideias de produtos digitais para começares hoje","pain":"Ficar a olhar para uma página em branco é o maior travão. Escolhe uma ideia e avança.","who":["Não sabes o que criar","Queres inspiração rápida","Estás a começar"]},"calculadora":{"hook":"Descobre quanto cobrar, sem ficar a perder","pain":"Cobrar pouco esgota-te, cobrar muito afasta clientes. A calculadora mostra o teu preço mínimo e o preço justo.","who":["Nunca sabes que preço pôr","Vendes serviços ou produtos","Queres deixar de adivinhar"]},"7-tipos":{"hook":"Escolhe o formato certo para a tua ideia","pain":"Ebook, curso, modelo, comunidade? O formato errado pode afundar uma boa ideia.","who":["Tens uma ideia e não sabes o formato","Queres comparar opções","Vais criar o primeiro produto"]},"50-ideias":{"hook":"50 ideias com público e formato definidos","pain":"Mais ideias, já com a indicação de para quem são e em que formato vendem melhor.","who":["Queres várias opções","Procuras um nicho","Gostas de ter tudo organizado"]},"ebook-48h":{"hook":"Cria e lança o teu primeiro ebook num fim de semana","pain":"Adiar é o que mata a maioria dos projetos. Com um plano hora a hora, chegas a domingo com o ebook à venda.","who":["Andas a adiar há meses","Tens um fim de semana livre","Queres usar a IA sem soar a robô"]},"codigo-inverso":{"hook":"O método para criar produtos que as pessoas já querem comprar","pain":"Validar antes de criar poupa meses de trabalho perdido. As 5 chaves levam-te da ideia ao produto vendável.","who":["Queres uma fonte de rendimento séria","Já tentaste e não vendeste","Preferes método a tentativa e erro"]}},"A":[{"slug":"criar-site-gratis","cat":"Sites","min":6,"t":"Como criar um site grátis sem saber programar","d":"O passo a passo para pôr um site no ar pagando só o domínio, mesmo que nunca tenhas escrito uma linha de código.","body":"\n<p>Se pesquisaste \"como criar um site grátis\", já deves ter encontrado construtores que dizem ser gratuitos e, na hora de publicar, pedem 15 ou 20 € por mês. Há outro caminho, usado por programadores no mundo inteiro, e que hoje qualquer pessoa consegue seguir com a ajuda da inteligência artificial.</p>\n<h2>O que precisas para ter um site</h2>\n<p>Um site precisa de três coisas: os ficheiros (o que se vê), um sítio onde esses ficheiros ficam guardados e publicados (o alojamento) e um nome (o domínio). As duas primeiras podem ser grátis. Só o domínio tem custo.</p>\n<h2>1. Os ficheiros: a IA escreve por ti</h2>\n<p>Descreves o site a uma IA como o Claude ou o ChatGPT: o nome do negócio, o que faz, as cores, os contactos. Em segundos recebes o código pronto. Não precisas de o perceber, só de o guardar num ficheiro chamado index.html.</p>\n<p class=\"tip\"><b>Dica:</b> quanto mais concreta for a descrição, melhor o resultado. Diz o horário, a morada e o que o cliente deve fazer, por exemplo \"marcar pelo WhatsApp\".</p>\n<h2>2. O alojamento: GitHub e Cloudflare</h2>\n<p>O GitHub guarda os ficheiros na nuvem. A Cloudflare vai buscá-los e põe o site online, com o cadeado de segurança incluído. Ambos têm planos gratuitos que chegam para sites de negócios locais.</p>\n<h2>3. O domínio: o único custo</h2>\n<p>O domínio é o endereço, como nomedonegocio.pt. Há registadores com o primeiro ano a partir de 1 €, mas a renovação custa mais. Antes de comprar, vê sempre o preço do segundo ano.</p>\n<h2>Quanto tempo demora?</h2>\n<p>Na primeira vez, uma tarde. A partir do segundo site, menos de uma hora.</p>\n<h2>E depois?</h2>\n<p>Se gostaste de pôr o primeiro site no ar, há negócios na tua zona que pagam por isto. É disso que fala o ebook <a href=\"#p-sites-1-euro\">Sites de 1 €</a>, e o <a href=\"#p-guia-construcao\">Guia de construção</a> mostra cada ecrã do processo.</p>"},{"slug":"quanto-cobrar-site","cat":"Sites","min":5,"t":"Quanto cobrar por um site em Portugal","d":"Valores de referência para sites de negócios locais e como montar uma mensalidade justa."},{"slug":"dominio-pt-preco","cat":"Sites","min":4,"t":"Domínio .pt: onde comprar e quanto custa","d":"Primeiro ano, renovação e o que confirmar antes de registar."},{"slug":"o-que-e-infoproduto","cat":"Produtos","min":5,"t":"O que é um infoproduto e como criar o primeiro","d":"Ebooks, guias e ferramentas que vendes as vezes que quiseres, explicados do zero."},{"slug":"ideias-rendimento-extra","cat":"Rendimento extra","min":7,"t":"Ideias de rendimento extra online em Portugal","d":"Opções realistas para quem tem emprego e pouco tempo."},{"slug":"vender-sites-negocios-locais","cat":"Sites","min":6,"t":"Como vender sites a negócios locais sem parecer insistente","d":"Onde encontrar clientes e o que dizer na primeira mensagem."}],"Q":[{"q":"Gostavas de criar uma fonte de rendimento extra online?","a":["Sim, quero muito","Sim, mas não sei por onde começar","Ainda estou só a explorar"]},{"q":"O que já sabes do mundo digital?","a":["Quase nada","Uso o telemóvel e as redes sociais à vontade","Já criei alguma coisa online"]},{"q":"Já compraste algum produto digital?","a":["Nunca","Sim, ebooks ou guias","Sim, cursos, comunidades ou mentorias"]},{"q":"Quanto tempo tens por semana?","a":["Menos de 2 horas","2 a 5 horas","Mais de 5 horas"]},{"q":"O que gostavas de aprender primeiro?","a":["Vender sites a negócios da minha zona","Criar os meus próprios produtos","Ainda não sei, quero ver as duas"]}],"PATH":{"0":["amostra-sites","sites-1-euro","guia-construcao","pack-prompts","prospecao","kit-venda","verificacao-final"],"1":["fase-0","7-tipos","20-ideias","calculadora","ebook-48h","codigo-inverso"],"2":["fase-0","amostra-sites","sites-1-euro","7-tipos","calculadora","codigo-inverso"]},"WHY":{"amostra-sites":"Lê grátis e vê se é para ti.","sites-1-euro":"Percebe o negócio e as ferramentas.","guia-construcao":"Põe o primeiro site no ar.","pack-prompts":"Cria sites profissionais mais depressa.","prospecao":"Encontra os primeiros clientes.","kit-venda":"Fecha a venda com confiança.","verificacao-final":"Entrega com segurança e dentro da lei.","fase-0":"Descobre o que as pessoas procuram.","7-tipos":"Escolhe o formato certo.","20-ideias":"Ganha ideias para começar.","calculadora":"Define o teu preço.","ebook-48h":"Lança o primeiro produto.","codigo-inverso":"Domina o método completo."}}
+{
+ "P": [
+  {
+   "slug": "amostra-sites",
+   "col": "sites",
+   "ic": "sites",
+   "title": "Sites de 1 €: amostra grátis",
+   "sub": "As primeiras páginas do ebook, para veres se é para ti.",
+   "price": 0,
+   "learn": [
+    "O que está em jogo para os negócios da tua zona",
+    "As 4 ferramentas grátis, explicadas como uma casa",
+    "Os 5 tipos de site que mais se vendem"
+   ],
+   "bonus": [],
+   "free": true
+  },
+  {
+   "slug": "sites-1-euro",
+   "col": "sites",
+   "ic": "book",
+   "title": "Sites de 1 €",
+   "sub": "Cria sites sem saber programar e vende-os a negócios da tua zona.",
+   "price": 490,
+   "learn": [
+    "As 4 ferramentas grátis, explicadas como uma casa",
+    "Como usar a IA para criar o site por ti",
+    "Quanto cobrar, com 3 níveis de preço",
+    "As contas: quanto rendem as mensalidades",
+    "Checklist para o primeiro site"
+   ],
+   "bonus": [
+    "calculadora",
+    "7-tipos"
+   ],
+   "free": false
+  },
+  {
+   "slug": "guia-construcao",
+   "col": "sites",
+   "ic": "guia",
+   "title": "Guia de construção",
+   "sub": "Ecrã a ecrã, do ficheiro ao site no ar com domínio próprio.",
+   "price": 990,
+   "learn": [
+    "Guardar o site no GitHub",
+    "Pô-lo no ar com a Cloudflare",
+    "Comprar e ligar o domínio",
+    "Resolver os problemas mais comuns",
+    "Um prompt para a IA te guiar passo a passo"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "pack-prompts",
+   "col": "sites",
+   "ic": "prompt",
+   "title": "Pack de prompts",
+   "sub": "5 sites completos para copiar, mais o prompt de demonstração.",
+   "price": 290,
+   "learn": [
+    "A ficha do negócio para a IA não inventar",
+    "5 prompts de sites completos",
+    "O prompt de demonstração em minutos",
+    "Prompts para afinar e para pôr no ar"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "prospecao",
+   "col": "sites",
+   "ic": "pin",
+   "title": "Prospeção de clientes",
+   "sub": "Onde estão os negócios que precisam de site e o que lhes dizer.",
+   "price": 290,
+   "learn": [
+    "As pesquisas que encontram negócios sem site",
+    "Como escolher os que têm mais hipóteses de dizer sim",
+    "A primeira mensagem, pronta a adaptar"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "kit-venda",
+   "col": "sites",
+   "ic": "doc",
+   "title": "Kit de venda",
+   "sub": "Pacotes de preço, proposta e respostas às objeções.",
+   "price": 390,
+   "learn": [
+    "3 pacotes de preço prontos",
+    "Modelo de proposta",
+    "Respostas às objeções mais comuns",
+    "Como fechar e pedir indicações"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "verificacao-final",
+   "col": "sites",
+   "ic": "shield",
+   "title": "Verificação Final",
+   "sub": "Segurança, Google, IAs e a lei, antes de entregares.",
+   "price": 490,
+   "learn": [
+    "As 6 áreas a verificar",
+    "O que a lei pede em Portugal",
+    "Como aparecer no Google e nas IAs",
+    "Uma checklist de 1 minuto"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "fase-0",
+   "col": "produtos",
+   "ic": "key",
+   "title": "Código Inverso: Fase 0",
+   "sub": "As aulas grátis para descobrires o que as pessoas já procuram.",
+   "price": 0,
+   "learn": [
+    "Porque criar antes de pesquisar não resulta",
+    "Onde ver o que as pessoas procuram",
+    "O teu primeiro exercício"
+   ],
+   "bonus": [],
+   "free": true
+  },
+  {
+   "slug": "20-ideias",
+   "col": "produtos",
+   "ic": "bulb",
+   "title": "20 Ideias de Infoprodutos",
+   "sub": "Ideias para começares hoje, organizadas por nicho.",
+   "price": 0,
+   "learn": [
+    "20 ideias por nicho",
+    "Como escolher a tua"
+   ],
+   "bonus": [],
+   "free": true
+  },
+  {
+   "slug": "calculadora",
+   "col": "produtos",
+   "ic": "calc",
+   "title": "Calculadora do Preço Justo",
+   "sub": "Quanto cobrar sem ficar a perder.",
+   "price": 490,
+   "learn": [
+    "O teu custo por hora",
+    "O preço mínimo e o preço justo",
+    "Exemplos práticos"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "7-tipos",
+   "col": "produtos",
+   "ic": "grid",
+   "title": "Os 7 Tipos de Infoprodutos",
+   "sub": "Qual o formato certo para a tua ideia.",
+   "price": 390,
+   "learn": [
+    "Os 7 formatos explicados",
+    "Quando usar cada um",
+    "Exemplos de cada tipo"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "50-ideias",
+   "col": "produtos",
+   "ic": "bulb",
+   "title": "50 Ideias de Infoprodutos",
+   "sub": "Mais 50 ideias, com o público e o formato de cada uma.",
+   "price": 490,
+   "learn": [
+    "50 ideias organizadas por tema",
+    "Para quem é cada uma",
+    "O formato mais indicado"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "ebook-48h",
+   "col": "produtos",
+   "ic": "clock",
+   "title": "Do Zero ao 1.º Ebook em 48h",
+   "sub": "O plano para criares e lançares o primeiro ebook num fim de semana.",
+   "price": 900,
+   "learn": [
+    "O plano hora a hora",
+    "Escrever com IA sem soar a IA",
+    "Pôr à venda no próprio dia"
+   ],
+   "bonus": [],
+   "free": false
+  },
+  {
+   "slug": "codigo-inverso",
+   "col": "produtos",
+   "ic": "key",
+   "title": "Decifra o Código Inverso",
+   "sub": "O método completo para criar produtos que as pessoas já querem comprar.",
+   "price": 4700,
+   "learn": [
+    "As 5 chaves: persona, problema, produto, promessa, progresso",
+    "Validar antes de criar",
+    "Do primeiro produto à escada de valor"
+   ],
+   "bonus": [],
+   "free": false
+  }
+ ],
+ "CP": {
+  "amostra-sites": {
+   "hook": "Lê grátis e descobre se vender sites é para ti",
+   "pain": "Antes de gastares um cêntimo, vê como funciona: o que está em jogo, as ferramentas e os sites que mais se vendem.",
+   "who": [
+    "Queres perceber o negócio antes de comprar",
+    "Nunca criaste um site",
+    "Tens curiosidade, mas pouco tempo"
+   ]
+  },
+  "sites-1-euro": {
+   "hook": "Cria sites sem saber programar e vende-os a negócios da tua zona",
+   "pain": "Na tua rua há negócios com 4,8 estrelas no Google e nenhum site. Quando alguém os procura, encontra a concorrência. Tu podes resolver isso, com ferramentas grátis e a IA a escrever o código.",
+   "who": [
+    "Não sabes programar",
+    "Queres um rendimento que se repete todos os meses",
+    "Tens só o telemóvel e algumas horas por semana"
+   ]
+  },
+  "guia-construcao": {
+   "hook": "Do ficheiro no telemóvel ao site no ar, ecrã a ecrã",
+   "pain": "Saber o que fazer não chega quando o botão não aparece onde devia. Este guia mostra cada ecrã real, do GitHub ao domínio próprio.",
+   "who": [
+    "Já tens o site feito e não sabes pô-lo online",
+    "Bloqueias com termos técnicos",
+    "Queres fazer tudo sem pagar alojamento"
+   ]
+  },
+  "pack-prompts": {
+   "hook": "5 sites completos, prontos a copiar para a IA",
+   "pain": "Pedir um site à IA e receber algo genérico é frustrante. Com a ficha do negócio e estes prompts, o resultado sai profissional à primeira.",
+   "who": [
+    "Queres resultados rápidos",
+    "Vais mostrar demonstrações a clientes",
+    "Não sabes o que pedir à IA"
+   ]
+  },
+  "prospecao": {
+   "hook": "Descobre que negócios precisam de site e o que lhes dizer",
+   "pain": "O mais difícil não é criar o site. É encontrar quem o compre sem parecer vendedor insistente.",
+   "who": [
+    "Tens vergonha de abordar negócios",
+    "Não sabes onde procurar clientes",
+    "Queres uma mensagem pronta a adaptar"
+   ]
+  },
+  "kit-venda": {
+   "hook": "Fecha o primeiro cliente sem baixar o preço",
+   "pain": "\"Quanto custa?\" e \"vou pensar\" são as frases que fazem perder vendas. Aqui tens pacotes, proposta e respostas prontas.",
+   "who": [
+    "Não sabes quanto cobrar",
+    "Ficas sem resposta às objeções",
+    "Queres parecer profissional desde o primeiro contacto"
+   ]
+  },
+  "verificacao-final": {
+   "hook": "Entrega um site seguro, encontrado e dentro da lei",
+   "pain": "Um site que só \"abre\" não chega. Um erro de segurança ou um requisito legal esquecido pode custar-te o cliente.",
+   "who": [
+    "Vais entregar o teu primeiro site",
+    "Queres aparecer no Google e nas IAs",
+    "Não sabes o que a lei pede em Portugal"
+   ]
+  },
+  "fase-0": {
+   "hook": "Descobre o que as pessoas já querem comprar, antes de criares",
+   "pain": "A maioria cria primeiro e procura compradores depois. É por isso que tantos produtos não vendem. Começa ao contrário, e grátis.",
+   "who": [
+    "Tens ideias mas não sabes qual escolher",
+    "Nunca criaste um produto digital",
+    "Queres começar sem gastar"
+   ]
+  },
+  "20-ideias": {
+   "hook": "20 ideias de produtos digitais para começares hoje",
+   "pain": "Ficar a olhar para uma página em branco é o maior travão. Escolhe uma ideia e avança.",
+   "who": [
+    "Não sabes o que criar",
+    "Queres inspiração rápida",
+    "Estás a começar"
+   ]
+  },
+  "calculadora": {
+   "hook": "Descobre quanto cobrar, sem ficar a perder",
+   "pain": "Cobrar pouco esgota-te, cobrar muito afasta clientes. A calculadora mostra o teu preço mínimo e o preço justo.",
+   "who": [
+    "Nunca sabes que preço pôr",
+    "Vendes serviços ou produtos",
+    "Queres deixar de adivinhar"
+   ]
+  },
+  "7-tipos": {
+   "hook": "Escolhe o formato certo para a tua ideia",
+   "pain": "Ebook, curso, modelo, comunidade? O formato errado pode afundar uma boa ideia.",
+   "who": [
+    "Tens uma ideia e não sabes o formato",
+    "Queres comparar opções",
+    "Vais criar o primeiro produto"
+   ]
+  },
+  "50-ideias": {
+   "hook": "50 ideias com público e formato definidos",
+   "pain": "Mais ideias, já com a indicação de para quem são e em que formato vendem melhor.",
+   "who": [
+    "Queres várias opções",
+    "Procuras um nicho",
+    "Gostas de ter tudo organizado"
+   ]
+  },
+  "ebook-48h": {
+   "hook": "Cria e lança o teu primeiro ebook num fim de semana",
+   "pain": "Adiar é o que mata a maioria dos projetos. Com um plano hora a hora, chegas a domingo com o ebook à venda.",
+   "who": [
+    "Andas a adiar há meses",
+    "Tens um fim de semana livre",
+    "Queres usar a IA sem soar a robô"
+   ]
+  },
+  "codigo-inverso": {
+   "hook": "O método para criar produtos que as pessoas já querem comprar",
+   "pain": "Validar antes de criar poupa meses de trabalho perdido. As 5 chaves levam-te da ideia ao produto vendável.",
+   "who": [
+    "Queres uma fonte de rendimento séria",
+    "Já tentaste e não vendeste",
+    "Preferes método a tentativa e erro"
+   ]
+  }
+ },
+ "A": [
+  {
+   "slug": "criar-site-gratis",
+   "cat": "Sites",
+   "min": 6,
+   "t": "Como criar um site grátis sem saber programar",
+   "d": "O passo a passo para pôr um site no ar pagando só o domínio, mesmo que nunca tenhas escrito uma linha de código.",
+   "body": "\n<p>Se pesquisaste \"como criar um site grátis\", já deves ter encontrado construtores que dizem ser gratuitos e, na hora de publicar, pedem 15 ou 20 € por mês. Há outro caminho, usado por programadores no mundo inteiro, e que hoje qualquer pessoa consegue seguir com a ajuda da inteligência artificial.</p>\n<h2>O que precisas para ter um site</h2>\n<p>Um site precisa de três coisas: os ficheiros (o que se vê), um sítio onde esses ficheiros ficam guardados e publicados (o alojamento) e um nome (o domínio). As duas primeiras podem ser grátis. Só o domínio tem custo.</p>\n<h2>1. Os ficheiros: a IA escreve por ti</h2>\n<p>Descreves o site a uma IA como o Claude ou o ChatGPT: o nome do negócio, o que faz, as cores, os contactos. Em segundos recebes o código pronto. Não precisas de o perceber, só de o guardar num ficheiro chamado index.html.</p>\n<p class=\"tip\"><b>Dica:</b> quanto mais concreta for a descrição, melhor o resultado. Diz o horário, a morada e o que o cliente deve fazer, por exemplo \"marcar pelo WhatsApp\".</p>\n<h2>2. O alojamento: GitHub e Cloudflare</h2>\n<p>O GitHub guarda os ficheiros na nuvem. A Cloudflare vai buscá-los e põe o site online, com o cadeado de segurança incluído. Ambos têm planos gratuitos que chegam para sites de negócios locais.</p>\n<h2>3. O domínio: o único custo</h2>\n<p>O domínio é o endereço, como nomedonegocio.pt. Há registadores com o primeiro ano a partir de 1 €, mas a renovação custa mais. Antes de comprar, vê sempre o preço do segundo ano.</p>\n<h2>Quanto tempo demora?</h2>\n<p>Na primeira vez, uma tarde. A partir do segundo site, menos de uma hora.</p>\n<h2>E depois?</h2>\n<p>Se gostaste de pôr o primeiro site no ar, há negócios na tua zona que pagam por isto. É disso que fala o ebook <a href=\"#p-sites-1-euro\">Sites de 1 €</a>, e o <a href=\"#p-guia-construcao\">Guia de construção</a> mostra cada ecrã do processo.</p>"
+  },
+  {
+   "slug": "quanto-cobrar-site",
+   "cat": "Sites",
+   "min": 6,
+   "t": "Quanto cobrar por um site em Portugal",
+   "d": "Quanto cobrar por um site em Portugal? Valores de referência para negócios locais, mensalidade justa e como dizer o preço sem gaguejar.",
+   "body": "<p>Se vais fazer o teu primeiro site para um negócio, a pergunta que mais custa é esta: quanto cobro? Resposta curta: em Portugal, um site de uma página para um negócio local costuma ficar entre <b>250 e 500 €</b> pela criação, mais uma <b>mensalidade de 10 a 25 €</b> para o manter. Nos primeiros clientes faz sentido cobrar menos, entre 150 e 250 €, para ganhares exemplos.</p>\n<p>Neste artigo explico de onde vêm estes valores, o que deve entrar na mensalidade e como apresentares o preço sem gaguejar.</p>\n<h2>Quanto custa um site em Portugal?</h2>\n<p>Para teres uma referência, vê o que um negócio pagaria se fosse a outro lado:</p>\n<ul>\n<li>Site institucional feito por uma agência: 1.500 a 4.000 €.</li>\n<li>Página única feita por uma agência: 500 a 1.500 €.</li>\n<li>Construtor de sites feito pelo próprio dono: 15 a 50 € por mês, ou seja, 180 a 600 € por ano, e ainda tem de ser ele a montar tudo.</li>\n</ul>\n<p>São valores indicativos, que variam muito de agência para agência. Servem para perceberes uma coisa: um dono de café que paga 300 € por um site simples, pronto e a funcionar, não está a pagar caro. Está a pagar menos do que pagaria em quase qualquer outra opção.</p>\n<p class=\"tip\"><b>Lembra-te:</b> quem compra um site paga o resultado, não as ferramentas. Se o site funciona e traz clientes, vale o mesmo, quer te tenha custado 1 € ou 1.000 € a fazer.</p>\n<h2>Os 3 escalões que eu uso</h2>\n<p>Não precisas de uma tabela complicada. Três escalões chegam para quase todos os casos:</p>\n<ul>\n<li><b>Primeiros clientes, 150 a 250 €.</b> Ainda não tens exemplos para mostrar. Cobras menos e, em troca, pedes autorização para usar o site como exemplo e uma avaliação no Google.</li>\n<li><b>Depois de teres exemplos, 250 a 500 €.</b> Já tens 2 ou 3 sites no ar para mostrar. Este é o valor normal para uma página com contactos, horário, mapa e botão de WhatsApp.</li>\n<li><b>Mais páginas ou mais trabalho, 500 a 1.500 €.</b> Quando o cliente quer várias secções, escrever os textos contigo, tratar fotografias ou um menu completo.</li>\n</ul>\n<p>Sinceramente, eu não começava abaixo dos 150 €. Abaixo disso, o cliente dá menos valor ao trabalho e tu ficas sem margem para o tempo que gastas a falar com ele.</p>\n<h2>O que incluir na mensalidade</h2>\n<p>A mensalidade é o que transforma um trabalho pontual num rendimento que se repete todos os meses. Entre 10 e 25 € é um valor que um negócio pequeno aceita bem, desde que perceba o que recebe:</p>\n<ul>\n<li>o site sempre no ar e com o cadeado de segurança;</li>\n<li>pequenas alterações, como mudar o horário, um preço ou uma fotografia;</li>\n<li>a renovação do domínio tratada por ti;</li>\n<li>ajuda quando o dono tem uma dúvida.</li>\n</ul>\n<p>Define logo quantas alterações por mês estão incluídas. \"Até duas pequenas alterações por mês\" evita que a mensalidade vire trabalho sem fim.</p>\n<h2>As contas que convencem</h2>\n<p>Faz esta conta com uma mensalidade de 15 €, sem contar com o que recebes pela criação:</p>\n<ul>\n<li>5 clientes: 75 € por mês.</li>\n<li>10 clientes: 150 € por mês.</li>\n<li>20 clientes: 300 € por mês.</li>\n</ul>\n<p>É uma estimativa, não uma promessa. Depende de quantos clientes consegues e de quanto tempo dedicas. Mas mostra porque é que a mensalidade importa mais do que o valor da criação.</p>\n<h2>Quem paga o domínio?</h2>\n<p>Há duas formas, e ambas funcionam. O domínio fica em nome do cliente e é ele que o paga todos os anos, ou entra na tua mensalidade e és tu que tratas de tudo. O importante é decidires antes e escreveres na proposta, para não haver surpresas quando chegar a renovação. Se tiveres dúvidas sobre preços de domínios, explico tudo no artigo <a href=\"/blogue/dominio-pt-preco/\">Domínio .pt: onde comprar e quanto custa</a>.</p>\n<h2>Como dizer o preço sem gaguejar</h2>\n<p>O erro mais comum é pedir desculpa pelo preço. Diz o valor, diz o que inclui e cala-te. Por exemplo: \"A página fica por 300 €, com contactos, horário, mapa e botão de WhatsApp. Para a manter no ar e fazer pequenas alterações, são 15 € por mês.\"</p>\n<p>Se ouvires \"está caro\", não baixes logo. Pergunta em que estava a pensar e compara com o que pagaria a uma agência ou num construtor de sites. Muitas vezes o problema não é o valor, é não perceber o que está incluído.</p>\n<h2>E as Finanças?</h2>\n<p>Para cobrares por sites tens de ter atividade aberta nas Finanças e passar fatura ou fatura-recibo de cada trabalho. Se o teu volume de negócios anual for baixo, podes ficar isento de IVA. Confirma sempre a tua situação no Portal das Finanças ou com um contabilista.</p>\n<h2>Perguntas frequentes</h2>\n<h3>Quanto cobrar por um site de uma página?</h3>\n<p>Entre 250 e 500 € quando já tens exemplos para mostrar. Nos primeiros clientes, 150 a 250 € é razoável, em troca de poderes usar o site como exemplo.</p>\n<h3>Devo cobrar mensalidade?</h3>\n<p>Sim. Entre 10 e 25 € por mês para manter o site no ar, renovar o domínio e fazer pequenas alterações. É o que torna este trabalho num rendimento que se repete.</p>\n<h3>Posso cobrar menos do que uma agência?</h3>\n<p>Podes e deves, porque o teu custo é muito mais baixo. Mas não confundas mais barato com quase de graça. Um preço demasiado baixo faz o cliente desconfiar.</p>\n<h3>E se o cliente achar caro?</h3>\n<p>Explica o que inclui e compara com as alternativas. Se mesmo assim não fizer sentido para ele, é melhor perder esse cliente do que trabalhar sem margem.</p>\n<h2>Próximo passo</h2>\n<p>Se ainda não fizeste o teu primeiro site, começa pelo artigo <a href=\"/blogue/criar-site-gratis/\">Como criar um site grátis sem saber programar</a>. Se já tens tudo pronto e queres a proposta, a tabela de preços e as respostas para \"está caro\" e \"vou pensar\", está tudo no <a href=\"#p-kit-venda\">Kit de venda</a>.</p>"
+  },
+  {
+   "slug": "dominio-pt-preco",
+   "cat": "Sites",
+   "min": 5,
+   "t": "Domínio .pt: onde comprar e quanto custa",
+   "d": "Quanto custa um domínio .pt e onde comprar: preço do 1.º ano, renovação e o que confirmar antes de registar o domínio do teu site.",
+   "body": "<p>O meu primeiro domínio .pt custou 1 € no primeiro ano. No segundo ano, a renovação já passava dos 30 €. Ninguém me tinha avisado, e é por isso que escrevo este artigo.</p>\n<p>Resposta curta: um domínio .pt custa normalmente entre <b>15 e 35 € por ano</b>, conforme o registador. Há promoções de 1 € no primeiro ano, mas o valor que interessa é o da renovação, porque é esse que vais pagar todos os anos.</p>\n<h2>O que é um domínio .pt</h2>\n<p>O domínio é o endereço do site, como nomedonegocio.pt. O .pt é a terminação de Portugal e é gerida pela Associação DNS.PT. Quem compra um domínio não fica dono dele para sempre: aluga-o por um ou mais anos e tem de o renovar para não o perder.</p>\n<p>Para um negócio local, o .pt costuma ser a melhor escolha. As pessoas reconhecem-no, transmite confiança e mostra logo que o negócio é de cá.</p>\n<h2>Quanto custa um domínio .pt?</h2>\n<p>Os preços mudam com frequência e cada registador faz as suas promoções. Para teres uma ideia, estes são exemplos de preços anunciados em dezembro de 2026, com IVA incluído:</p>\n<ul>\n<li><b>OVHcloud:</b> cerca de 19 € no primeiro ano e cerca de 16,50 € por ano na renovação.</li>\n<li><b>Hostinger:</b> cerca de 18 € no primeiro ano, com renovação ao mesmo valor.</li>\n<li><b>Registadores portugueses com promoção de entrada</b> (como o dominios.pt): podem ter o primeiro ano a 1 € mais IVA, com renovação bastante mais cara, à volta dos 30 €.</li>\n</ul>\n<p class=\"tip\"><b>Atenção:</b> confirma sempre os preços no site de cada registador antes de comprar. Os valores acima são só uma referência e podem já ter mudado.</p>\n<h2>Onde comprar: o que comparar</h2>\n<p>Não escolhas só pelo preço do primeiro ano. Compara estas quatro coisas:</p>\n<ul>\n<li><b>Preço da renovação.</b> É o mais importante. Um domínio de 1 € que renova a 32 € sai mais caro ao fim de três anos do que um de 19 € que renova a 16 €.</li>\n<li><b>Se dá para mudar os nameservers.</b> Para usares a Cloudflare, tens de conseguir trocar os nameservers do domínio. Quase todos deixam, mas confirma.</li>\n<li><b>Facilidade de transferência.</b> Se um dia quiseres mudar de registador, precisas do código de transferência. Vê se o pedido é simples.</li>\n<li><b>Extras que não precisas.</b> Muitos registadores tentam vender alojamento, email e \"proteção\" juntos. Para um site feito com GitHub e Cloudflare, só precisas do domínio.</li>\n</ul>\n<h2>.pt ou .com?</h2>\n<p>Para um negócio que trabalha em Portugal, eu escolhia o .pt. Se o .pt estiver ocupado, tenta uma variação do nome antes de saltares para o .com, por exemplo juntando a localidade: padariasilva-braga.pt. O .com faz mais sentido para quem vende para vários países.</p>\n<h2>Antes de registar, confirma isto</h2>\n<ul>\n<li>O nome é curto, fácil de dizer ao telefone e sem hífenes desnecessários.</li>\n<li>Não usa o nome de uma marca que não é tua.</li>\n<li>Sabes em nome de quem fica o domínio. Se é para um cliente, o ideal é ficar em nome dele, para ser sempre dele.</li>\n<li>Ativaste a renovação automática ou puseste um lembrete. Perder um domínio por esquecimento acontece mais do que pensas.</li>\n</ul>\n<h2>Como ligar o domínio ao site</h2>\n<p>Depois de comprares o domínio, adicionas o site na Cloudflare, copias os dois nameservers que ela te dá e colas no registador onde compraste o domínio. A mudança pode demorar algumas horas a ficar ativa. O passo a passo completo, com capturas de ecrã, está no <a href=\"#p-guia-construcao\">Guia de construção</a>.</p>\n<h2>Perguntas frequentes</h2>\n<h3>Quanto custa um domínio .pt por ano?</h3>\n<p>Normalmente entre 15 e 35 € por ano, conforme o registador. As promoções de 1 € são só para o primeiro ano.</p>\n<h3>Posso comprar um domínio .pt sendo particular?</h3>\n<p>Sim. Qualquer pessoa pode registar um .pt, não é preciso ter empresa.</p>\n<h3>O que acontece se não renovar o domínio?</h3>\n<p>O site deixa de abrir e, passado algum tempo, o domínio fica livre para outra pessoa o registar. Ativa a renovação automática.</p>\n<h3>Preciso de comprar alojamento junto com o domínio?</h3>\n<p>Não. Se usares GitHub e Cloudflare, o alojamento é gratuito. Só pagas o domínio.</p>\n<h2>Próximo passo</h2>\n<p>Se ainda não tens site, começa pelo artigo <a href=\"/blogue/criar-site-gratis/\">Como criar um site grátis sem saber programar</a>. E se queres fazer sites para outros negócios, vê quanto cobrar em <a href=\"/blogue/quanto-cobrar-site/\">Quanto cobrar por um site em Portugal</a>.</p>"
+  },
+  {
+   "slug": "o-que-e-infoproduto",
+   "cat": "Produtos",
+   "min": 6,
+   "t": "O que é um infoproduto e como criar o primeiro",
+   "d": "O que é um infoproduto, que tipos existem e como criar o primeiro passo a passo, a partir do que as pessoas já procuram no Google.",
+   "body": "<p>Um infoproduto é conhecimento empacotado num formato digital que podes vender as vezes que quiseres: um ebook, um guia em PDF, uma checklist, um planner, um mini curso. Fazes uma vez e cada venda nova não te custa mais trabalho.</p>\n<p>Comecei no digital à procura de um rendimento extra, com traduções e transcrições, e demorei a perceber esta diferença. No trabalho à hora, ganhas quando trabalhas. Num infoproduto, o trabalho fica feito e continua a vender.</p>\n<h2>O que é um infoproduto, em palavras simples</h2>\n<p>É qualquer coisa que ensina, organiza ou resolve um problema, e que a pessoa recebe em formato digital logo depois de pagar. Não há stock, não há envios, não há armazém.</p>\n<p>Um infoproduto não precisa de ser um curso enorme. Muitas vezes o que vende melhor é pequeno e muito específico: uma lista de perguntas para fazer ao cliente, um modelo de proposta, um guia de 15 minutos que resolve uma dúvida concreta.</p>\n<h2>Tipos de infoprodutos que podes criar</h2>\n<ul>\n<li><b>Ebook ou guia:</b> explica um assunto do início ao fim.</li>\n<li><b>Checklist:</b> uma lista de passos para não esquecer nada.</li>\n<li><b>Modelos e templates:</b> textos, propostas ou folhas de cálculo prontos a usar.</li>\n<li><b>Planners e cadernos de exercícios:</b> para a pessoa preencher e aplicar.</li>\n<li><b>Packs de prompts:</b> instruções prontas a copiar para ferramentas de inteligência artificial.</li>\n<li><b>Mini cursos:</b> vídeos curtos sobre um único tema.</li>\n<li><b>Comunidades:</b> acesso a um grupo onde as pessoas tiram dúvidas, normalmente com mensalidade.</li>\n</ul>\n<h2>Como escolher o tema do primeiro</h2>\n<p>O erro mais comum é criar primeiro e procurar quem compre depois. Faz ao contrário: descobre o que as pessoas já procuram e só depois crias.</p>\n<ul>\n<li>Escreve três coisas em que as pessoas te pedem ajuda.</li>\n<li>Pesquisa cada uma no Google e vê as sugestões que aparecem e a secção \"As pessoas também perguntam\".</li>\n<li>Vê se há perguntas repetidas em grupos, comentários e fóruns sobre esse tema.</li>\n<li>Escolhe um problema pequeno e concreto. \"Organizar o orçamento familiar num mês\" vende melhor do que \"finanças pessoais\".</li>\n</ul>\n<p class=\"tip\"><b>Dica:</b> se consegues explicar o resultado numa frase (\"no fim, tens X\"), o tema está bem escolhido. Se precisas de um parágrafo, ainda está largo demais.</p>\n<h2>Como criar um infoproduto passo a passo</h2>\n<ul>\n<li><b>Define a promessa:</b> o que a pessoa consegue depois de usar o teu produto.</li>\n<li><b>Faz o índice:</b> os passos que a levam do problema ao resultado.</li>\n<li><b>Escreve ou grava:</b> simples, direto, com exemplos. A inteligência artificial ajuda a organizar e a rever, mas a experiência tem de ser tua.</li>\n<li><b>Dá-lhe um aspeto cuidado:</b> uma capa e páginas limpas fazem diferença na confiança de quem compra.</li>\n<li><b>Põe à venda:</b> numa plataforma de produtos digitais ou no teu próprio site.</li>\n</ul>\n<h2>Quanto cobrar por um infoproduto</h2>\n<p>Para começar, os produtos de valor baixo, entre 3 e 15 €, são uma boa porta de entrada. Quem compra arrisca pouco, e tu ganhas as primeiras vendas e opiniões. Depois podes criar produtos mais completos, a preços mais altos, para quem já confia em ti.</p>\n<h2>Preciso de alguma coisa nas Finanças?</h2>\n<p>Sim. Para vender infoprodutos com regularidade em Portugal tens de ter atividade aberta nas Finanças e emitir fatura de cada venda. Se faturares pouco, podes ficar isento de IVA. Fala com um contabilista se tiveres dúvidas sobre o teu caso.</p>\n<h2>Perguntas frequentes</h2>\n<h3>O que é um infoproduto?</h3>\n<p>É um produto digital que transmite conhecimento, como um ebook, um guia, uma checklist ou um curso, e que podes vender muitas vezes sem custos de stock.</p>\n<h3>Preciso de ser especialista para criar um infoproduto?</h3>\n<p>Não precisas de diplomas. Precisas de saber resolver um problema melhor do que quem está a começar e de o explicar com clareza.</p>\n<h3>Dá para criar um infoproduto só com o telemóvel?</h3>\n<p>Dá. Há apps para escrever, fazer capas e pôr à venda sem computador. É mais lento em alguns passos, mas é possível.</p>\n<h3>Quanto tempo demora a criar o primeiro?</h3>\n<p>Um produto pequeno, como uma checklist ou um guia curto, faz-se num fim de semana. O que leva mais tempo é escolher bem o tema.</p>\n<h2>Próximo passo</h2>\n<p>Antes de criares, descobre o que as pessoas já procuram. É exatamente isso que ensino nas aulas grátis da <a href=\"#p-fase-0\">Fase 0</a>. E se quiseres ver vários formatos lado a lado, espreita <a href=\"#p-7-tipos\">Os 7 tipos de infoprodutos</a>.</p>"
+  },
+  {
+   "slug": "ideias-rendimento-extra",
+   "cat": "Rendimento extra",
+   "min": 7,
+   "t": "Ideias de rendimento extra online em Portugal",
+   "d": "Ideias de rendimento extra online em Portugal para quem tem emprego e pouco tempo: o que dá, o que custa e o que tratar nas Finanças.",
+   "body": "<p>Tenho um emprego a tempo inteiro e há cerca de 15 anos que faço coisas online por fora. Comecei com traduções, transcrições e tarefas de treino de inteligência artificial em plataformas de freelancer. Hoje faço sites e produtos digitais. Pelo caminho aprendi uma coisa: a melhor ideia de rendimento extra não é a que dá mais dinheiro, é a que consegues manter com o tempo que tens.</p>\n<p>Aqui ficam ideias realistas de rendimento extra online em Portugal, para quem tem pouco tempo, com o que precisas para começar e o que podes esperar.</p>\n<h2>Antes de escolher: três perguntas honestas</h2>\n<ul>\n<li><b>Quanto tempo tens mesmo?</b> Uma hora por noite é diferente de um sábado inteiro.</li>\n<li><b>Preferes trocar tempo por dinheiro, ou construir algo que vende sozinho?</b> O primeiro paga mais depressa. O segundo demora, mas cresce.</li>\n<li><b>O que já sabes fazer?</b> Começar por algo que dominas poupa meses.</li>\n</ul>\n<h2>1. Serviços como freelancer</h2>\n<p>Traduções, revisão de textos, transcrições, apoio administrativo, gestão de redes sociais. Plataformas como a Workana e a Upwork ligam-te a clientes de vários países.</p>\n<p><b>A favor:</b> começas a ganhar depressa. <b>Contra:</b> há muita concorrência e o dinheiro para quando paras de trabalhar. Foi assim que comecei, e é uma boa escola para perceber o que os clientes valorizam.</p>\n<h2>2. Criar sites para negócios locais</h2>\n<p>Muitos cafés, cabeleireiros, oficinas e explicadores ainda não têm site, ou têm um que não funciona no telemóvel. Hoje dá para criar uma página simples com a ajuda da inteligência artificial e publicá-la de graça, pagando só o domínio.</p>\n<p><b>A favor:</b> cada cliente pode pagar a criação e uma mensalidade para manter o site. <b>Contra:</b> tens de falar com negócios, o que no início custa. Explico os valores em <a href=\"/blogue/quanto-cobrar-site/\">Quanto cobrar por um site em Portugal</a>.</p>\n<h2>3. Produtos digitais</h2>\n<p>Ebooks, guias, checklists, planners, modelos. Fazes uma vez e vendes muitas. É o que eu mais gosto, porque o trabalho fica feito e continua a vender enquanto estás no emprego.</p>\n<p><b>A favor:</b> não há stock nem envios. <b>Contra:</b> as primeiras vendas demoram, porque é preciso escolher bem o tema e ter onde divulgar. Se nunca ouviste falar disto, começa por <a href=\"/blogue/o-que-e-infoproduto/\">O que é um infoproduto e como criar o primeiro</a>.</p>\n<h2>4. Printables para vender no Etsy</h2>\n<p>Calendários, planners, fichas de atividades para crianças, cartões. Ficheiros que quem compra imprime em casa. O Etsy já tem pessoas à procura destes produtos.</p>\n<p><b>A favor:</b> não precisas de ter audiência própria. <b>Contra:</b> há taxas por cada produto publicado e por venda, e a concorrência é grande. Precisas de boas imagens e de títulos bem pensados.</p>\n<h2>5. Conteúdo nas redes ou no YouTube</h2>\n<p>Partilhar o que sabes em vídeos curtos, carrosséis ou num canal. Sozinho, raramente paga as contas no início, mas é a melhor forma de teres quem compre os teus produtos ou serviços mais tarde.</p>\n<p><b>A favor:</b> cria confiança e atrai clientes. <b>Contra:</b> exige constância durante meses antes de dar resultados.</p>\n<h2>Qual escolher se tens pouco tempo?</h2>\n<p>Se precisas de dinheiro já, começa por serviços: freelancer ou sites para negócios. Se podes esperar uns meses, junta a isso um produto digital, que trabalha por ti. Na minha experiência, a combinação das duas coisas é o que dá mais estabilidade: os serviços pagam as contas enquanto os produtos crescem.</p>\n<p class=\"tip\"><b>Evita:</b> esquemas que prometem ganhos rápidos, \"rendimento passivo\" sem trabalho ou que te pedem para pagar para entrar. Rendimento extra a sério dá trabalho no início, sempre.</p>\n<h2>E as Finanças?</h2>\n<p>Qualquer rendimento regular tem de ser declarado. Para passar faturas tens de abrir atividade nas Finanças como trabalhador independente, o que se faz no Portal das Finanças. Em 2026, quem tem um volume de negócios anual até 15.000 € pode ficar no regime de isenção de IVA, desde que cumpra as outras condições do artigo 53.º do Código do IVA. Como as regras mudam, confirma sempre no Portal das Finanças ou com um contabilista antes de começar.</p>\n<h2>Perguntas frequentes</h2>\n<h3>Qual é a forma mais rápida de ter rendimento extra online?</h3>\n<p>Prestar serviços que já sabes fazer, como traduções, revisão de textos ou criação de sites. Dá dinheiro mais depressa do que criar produtos, mas depende sempre do teu tempo.</p>\n<h3>Posso ter rendimento extra tendo um emprego por conta de outrem?</h3>\n<p>Sim. Podes acumular trabalho por conta de outrem com atividade independente, desde que a abras nas Finanças e declares os rendimentos.</p>\n<h3>Preciso de investir dinheiro para começar?</h3>\n<p>Na maioria destas ideias, quase nada. Um site, por exemplo, pode custar só o domínio. O maior investimento é o teu tempo.</p>\n<h3>Quanto posso ganhar?</h3>\n<p>Depende do tempo que dedicas, do que escolhes e de quantos clientes ou vendas consegues. Desconfia de quem te prometer um valor certo.</p>\n<h2>Próximo passo</h2>\n<p>Não sabes por onde começar? Faz o questionário da <a href=\"/#quiz\">página inicial</a> e vê qual caminho faz mais sentido no teu caso. Se te interessa a ideia dos sites, o ebook <a href=\"#p-sites-1-euro\">Sites de 1 €</a> mostra o caminho completo.</p>"
+  },
+  {
+   "slug": "vender-sites-negocios-locais",
+   "cat": "Sites",
+   "min": 6,
+   "t": "Como vender sites a negócios locais sem parecer insistente",
+   "d": "Como vender sites a negócios locais sem parecer insistente: onde encontrar clientes, o que dizer na primeira mensagem e o que diz a lei.",
+   "body": "<p>Vender sites a negócios locais não tem de parecer uma venda. Na maior parte das vezes é só mostrar a um dono de negócio uma coisa que ele ainda não tem, de forma simpática, e deixar a decisão com ele. Se te sentes desconfortável a \"vender\", este artigo é para ti.</p>\n<p>Resposta curta: escolhe negócios com boa reputação e sem site, faz um primeiro contacto personalizado e curto, mostra um exemplo concreto e nunca insistas mais de uma vez.</p>\n<h2>Onde encontrar negócios que precisam de site</h2>\n<p>O Google Maps é a melhor ferramenta. Pesquisa uma categoria e uma localidade, por exemplo \"cabeleireiro Amarante\", e vê cada ficha. Os melhores candidatos têm três sinais:</p>\n<ul>\n<li><b>Boa reputação:</b> muitas avaliações e nota alta. São negócios que já têm clientes e que querem ser encontrados.</li>\n<li><b>Sem site, ou com um site que não funciona:</b> a ficha não tem endereço web, ou tem um que dá erro ou não abre bem no telemóvel.</li>\n<li><b>Sinais de que alguém cuida da presença online:</b> fotografias recentes, respostas às avaliações, uma página no Facebook ou no Instagram com publicações.</li>\n</ul>\n<p>Um negócio com estes três sinais já percebe o valor de estar online. Só lhe falta o site.</p>\n<h2>Antes de contactar, prepara um exemplo</h2>\n<p>A melhor forma de não parecer insistente é mostrar em vez de explicar. Faz uma página de exemplo para um negócio fictício do mesmo setor, com o aspeto que o site dele poderia ter. Quando o dono vê uma coisa concreta, a conversa muda: deixa de ser \"mais alguém a vender\" e passa a ser \"olha, isto ficava bem para mim\".</p>\n<p class=\"tip\"><b>Cuidado:</b> não uses o nome, as fotografias ou o logótipo de um negócio sem autorização. Faz o exemplo com um negócio inventado, ou pede primeiro.</p>\n<h2>O que dizer na primeira mensagem</h2>\n<p>Curta, personalizada e sem pressão. Por exemplo:</p>\n<p><i>\"Olá, sou a Ana, de Celorico. Vi as vossas avaliações no Google, têm clientes muito satisfeitos! Reparei que ainda não têm site. Faço páginas simples para negócios da zona, com horário, contactos e botão para marcar pelo WhatsApp. Deixo aqui um exemplo: [link]. Se fizer sentido, falamos. Se não, obrigada pelo tempo.\"</i></p>\n<p>Repara no que esta mensagem faz: mostra que olhaste para o negócio, diz o que fazes numa frase, dá um exemplo e deixa uma saída fácil. Não há preços, não há urgência, não há \"promoção só hoje\".</p>\n<h2>Por onde contactar, e o que diz a lei</h2>\n<p>Prefere mensagens individuais e personalizadas, uma a uma, pelos contactos que o negócio mostra publicamente para clientes. Nunca envies a mesma mensagem a dezenas de negócios de uma vez.</p>\n<p>Em Portugal, o envio de publicidade por meios eletrónicos é regulado pela Lei n.º 41/2004. Para pessoas singulares, a regra geral é ser preciso consentimento prévio. Para empresas, a lei é menos exigente, mas há uma lista nacional de quem não quer receber publicidade, e tens sempre de respeitar quem diz que não está interessado. Como muitos negócios pequenos são empresários em nome individual, o mais seguro é tratar cada contacto com o cuidado de quem fala com uma pessoa: um contacto, personalizado, e nunca insistir depois de um não.</p>\n<h2>Se não responderem</h2>\n<p>Espera uma semana e manda uma única mensagem de seguimento, curta: \"Olá, só para saber se viram a mensagem. Sem compromisso.\" Se continuarem sem responder, segue em frente. Insistir mais do que isto é o que faz as pessoas sentirem que estás a vender.</p>\n<h2>Quando dizem que sim</h2>\n<p>Marca uma conversa rápida, de preferência por telefone ou ao vivo. Pergunta o que querem que o site faça: receber marcações, mostrar o menu, aparecer no Google. Depois envia uma proposta simples, por escrito, com o preço, o que inclui e o prazo. Se tiveres dúvidas sobre valores, vê <a href=\"/blogue/quanto-cobrar-site/\">Quanto cobrar por um site em Portugal</a>.</p>\n<h2>Perguntas frequentes</h2>\n<h3>Como encontrar clientes para criar sites?</h3>\n<p>Pesquisa no Google Maps por categoria e localidade, e escolhe negócios com boas avaliações que ainda não têm site ou têm um site que não funciona.</p>\n<h3>É melhor contactar por mensagem ou pessoalmente?</h3>\n<p>Uma mensagem curta e personalizada é menos invasiva para um primeiro contacto. O encontro ao vivo funciona melhor depois de a pessoa mostrar interesse.</p>\n<h3>Devo dizer o preço logo na primeira mensagem?</h3>\n<p>Não. Primeiro desperta o interesse com um exemplo. O preço vem quando a pessoa perguntar ou quando enviares a proposta.</p>\n<h3>Quantas vezes posso insistir?</h3>\n<p>Uma mensagem de seguimento, uma semana depois. Se não houver resposta, segue em frente e respeita o silêncio.</p>\n<h2>Próximo passo</h2>\n<p>As pesquisas certas no Google Maps, os modelos de mensagem e como organizar quem já contactaste estão no guia <a href=\"#p-prospecao\">Prospeção de clientes</a>. A proposta pronta a enviar e as respostas para \"está caro\" estão no <a href=\"#p-kit-venda\">Kit de venda</a>.</p>"
+  }
+ ],
+ "Q": [
+  {
+   "q": "Gostavas de criar uma fonte de rendimento extra online?",
+   "a": [
+    "Sim, quero muito",
+    "Sim, mas não sei por onde começar",
+    "Ainda estou só a explorar"
+   ]
+  },
+  {
+   "q": "O que já sabes do mundo digital?",
+   "a": [
+    "Quase nada",
+    "Uso o telemóvel e as redes sociais à vontade",
+    "Já criei alguma coisa online"
+   ]
+  },
+  {
+   "q": "Já compraste algum produto digital?",
+   "a": [
+    "Nunca",
+    "Sim, ebooks ou guias",
+    "Sim, cursos, comunidades ou mentorias"
+   ]
+  },
+  {
+   "q": "Quanto tempo tens por semana?",
+   "a": [
+    "Menos de 2 horas",
+    "2 a 5 horas",
+    "Mais de 5 horas"
+   ]
+  },
+  {
+   "q": "O que gostavas de aprender primeiro?",
+   "a": [
+    "Vender sites a negócios da minha zona",
+    "Criar os meus próprios produtos",
+    "Ainda não sei, quero ver as duas"
+   ]
+  }
+ ],
+ "PATH": {
+  "0": [
+   "amostra-sites",
+   "sites-1-euro",
+   "guia-construcao",
+   "pack-prompts",
+   "prospecao",
+   "kit-venda",
+   "verificacao-final"
+  ],
+  "1": [
+   "fase-0",
+   "7-tipos",
+   "20-ideias",
+   "calculadora",
+   "ebook-48h",
+   "codigo-inverso"
+  ],
+  "2": [
+   "fase-0",
+   "amostra-sites",
+   "sites-1-euro",
+   "7-tipos",
+   "calculadora",
+   "codigo-inverso"
+  ]
+ },
+ "WHY": {
+  "amostra-sites": "Lê grátis e vê se é para ti.",
+  "sites-1-euro": "Percebe o negócio e as ferramentas.",
+  "guia-construcao": "Põe o primeiro site no ar.",
+  "pack-prompts": "Cria sites profissionais mais depressa.",
+  "prospecao": "Encontra os primeiros clientes.",
+  "kit-venda": "Fecha a venda com confiança.",
+  "verificacao-final": "Entrega com segurança e dentro da lei.",
+  "fase-0": "Descobre o que as pessoas procuram.",
+  "7-tipos": "Escolhe o formato certo.",
+  "20-ideias": "Ganha ideias para começar.",
+  "calculadora": "Define o teu preço.",
+  "ebook-48h": "Lança o primeiro produto.",
+  "codigo-inverso": "Domina o método completo."
+ }
+}

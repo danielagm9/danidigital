@@ -277,6 +277,8 @@ def produto(p):
         cta = f'<a class="btn p" data-cta href="/entrar/?depois=/ler/?p={s}">Ler grátis</a>'
     else:
         side = buy_box(s, p['price'], 'Pagamento único', bonus)
+        if s in PACK['items']:
+            side = side[:-6] + f'<a class="in-pack" href="/produto/{PACK["slug"]}/">Também está no <b>Pacote completo</b>: todos os guias de sites e os bónus por {eur(PACK["price"])}, em vez de {eur(SEP_TOTAL)} em separado. Ver o pacote</a></div>'
         cta = f'<a class="btn p" data-cta href="#comprar" data-go="comprar">Quero por {eur(p["price"])}</a>'
     owned = f'<div class="owned-box"><b>Já é teu</b><p class="note" style="margin:0">Abre quando quiseres, no telemóvel ou no computador.</p><a class="btn p" href="/ler/?p={s}">Abrir o guia</a></div>'
     sub = '' if c['hook'].startswith(p['sub'][:20]) else f'<p class="sub">{e(p["sub"])}</p>'
@@ -336,7 +338,16 @@ def blogue():
         import re
         body = re.sub(r'href="/produto/([a-z0-9-]+)"', r'href="/produto/\1/"', body)
         art = f'''<div class="w"><article class="read"><a href="/blogue/" class="back">← Blogue</a><div class="ey" style="margin-top:18px">{e(a["cat"])} · {a["min"]} min de leitura</div><h1>{e(a["t"])}</h1><p class="note" style="font-size:18px">{e(a["d"])}</p><div class="author"><img src="/img/dani.jpg" alt="" width="40" height="40"><span><b>Dani</b> · Dani.digital_</span></div><div class="ct">{body}</div>{end_box(a)}</article></div>'''
-        ld = {"@context": "https://schema.org", "@type": "Article", "headline": a['t'], "description": a['d'], "inLanguage": "pt-PT", "author": {"@type": "Person", "name": "Dani"}, "publisher": {"@type": "Organization", "name": "Dani.digital_"}, "datePublished": today}
+        art_ld = {"@type": "Article", "headline": a['t'], "description": a['d'], "inLanguage": "pt-PT", "author": {"@type": "Person", "name": "Dani"}, "publisher": {"@type": "Organization", "name": "Dani.digital_"}, "datePublished": today, "mainEntityOfPage": f"{SITE}/blogue/{a['slug']}/"}
+        graph = [art_ld]
+        fq = a['body'].split('<h2>Perguntas frequentes</h2>')
+        if len(fq) > 1:
+            part = fq[1].split('<h2>')[0]
+            qs = re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', part, re.S)
+            strip = lambda t: re.sub(r'<[^>]+>', '', t).strip()
+            if qs:
+                graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(r)}} for q, r in qs]})
+        ld = {"@context": "https://schema.org", "@graph": graph}
         page(f'/blogue/{a["slug"]}/', f'{a["t"]} | Dani.digital_', a['d'], art, '/blogue/', ld)
 
 # ---------------- LEGAIS ----------------
