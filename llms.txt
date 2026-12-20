@@ -1,0 +1,44 @@
+# Dani.digital_
+
+> Produtos digitais em português de Portugal para quem quer criar uma renda extra online sem saber programar: criar sites simples e vendê-los a negócios locais, e criar e vender infoprodutos. Os guias são lidos no próprio site, depois de comprados.
+
+Criado por Daniela Marinho. Ganhos apresentados no site são estimativas e não garantias. Para cobrar por serviços em Portugal é preciso ter atividade aberta nas Finanças.
+
+## Secções principais
+
+- [Início](https://danidigital.pt/): quem é a Dani e um questionário que indica por onde começar
+- [Sites](https://danidigital.pt/sites/): aprender a criar sites de página única e vendê-los a negócios locais
+- [Produtos](https://danidigital.pt/produtos/): guias para criar e vender produtos digitais
+- [Clube](https://danidigital.pt/clube/): comunidade por subscrição mensal, com chat
+- [Blogue](https://danidigital.pt/blogue/): artigos gratuitos
+
+## Guias de sites
+
+- [Sites de 1 €: amostra grátis](https://danidigital.pt/produto/amostra-sites/): As primeiras páginas do ebook, para veres se é para ti. Preço: grátis.
+- [Sites de 1 €](https://danidigital.pt/produto/sites-1-euro/): Cria sites sem saber programar e vende-os a negócios da tua zona. Preço: 4,90 €.
+- [Guia de construção](https://danidigital.pt/produto/guia-construcao/): Ecrã a ecrã, do ficheiro ao site no ar com domínio próprio. Preço: 9,90 €.
+- [Pack de prompts](https://danidigital.pt/produto/pack-prompts/): 5 sites completos para copiar, mais o prompt de demonstração. Preço: 2,90 €.
+- [Prospeção de clientes](https://danidigital.pt/produto/prospecao/): Onde estão os negócios que precisam de site e o que lhes dizer. Preço: 2,90 €.
+- [Kit de venda](https://danidigital.pt/produto/kit-venda/): Pacotes de preço, proposta e respostas às objeções. Preço: 3,90 €.
+- [Verificação Final](https://danidigital.pt/produto/verificacao-final/): Segurança, Google, IAs e a lei, antes de entregares. Preço: 4,90 €.
+- [Pacote completo: Sites de 1 €](https://danidigital.pt/pacote/pacote-sites/): os guias de sites juntos com desconto. Preço: 19 €.
+
+## Produtos digitais
+
+- [Código Inverso: Fase 0](https://danidigital.pt/produto/fase-0/): As aulas grátis para descobrires o que as pessoas já procuram. Preço: grátis.
+- [20 Ideias de Infoprodutos](https://danidigital.pt/produto/20-ideias/): Ideias para começares hoje, organizadas por nicho. Preço: grátis.
+- [Calculadora do Preço Justo](https://danidigital.pt/produto/calculadora/): Quanto cobrar sem ficar a perder. Preço: 4,90 €.
+- [Os 7 Tipos de Infoprodutos](https://danidigital.pt/produto/7-tipos/): Qual o formato certo para a tua ideia. Preço: 3,90 €.
+- [50 Ideias de Infoprodutos](https://danidigital.pt/produto/50-ideias/): Mais 50 ideias, com o público e o formato de cada uma. Preço: 4,90 €.
+- [Do Zero ao 1.º Ebook em 48h](https://danidigital.pt/produto/ebook-48h/): O plano para criares e lançares o primeiro ebook num fim de semana. Preço: 9 €.
+- [Decifra o Código Inverso](https://danidigital.pt/produto/codigo-inverso/): O método completo para criar produtos que as pessoas já querem comprar. Preço: 47 €.
+
+## Artigos
+
+- [Como criar um site grátis sem saber programar](https://danidigital.pt/blogue/criar-site-gratis/): O passo a passo para pôr um site no ar pagando só o domínio, mesmo que nunca tenhas escrito uma linha de código.
+
+## Informação legal
+
+- [Termos](https://danidigital.pt/termos/)
+- [Privacidade](https://danidigital.pt/privacidade/)
+- [Cookies](https://danidigital.pt/cookies/)

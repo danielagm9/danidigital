@@ -365,6 +365,44 @@ def extras():
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     page('/404.html', 'Página não encontrada | Dani.digital_', 'Esta página não existe.', '<div class="w page"><h1>Esta página <span class="it">não existe.</span></h1><p class="lead">Pode ter mudado de sítio. Volta ao início e encontra o que procuras.</p><div class="acts"><a class="btn p" href="/">Ir para o início</a><a class="btn" href="/blogue/">Ler o blogue</a></div></div>', '/', noindex=True)
 
+def llms():
+    prod = lambda col: '\n'.join(f"- [{p['title']}]({SITE}/produto/{p['slug']}/): {p['sub']} Preço: {'grátis' if p['free'] else eur(p['price'])}." for p in P if p['col'] == col)
+    arts = '\n'.join(f"- [{a['t']}]({SITE}/blogue/{a['slug']}/): {a['d']}" for a in A if a.get('body'))
+    txt = f"""# Dani.digital_
+
+> Produtos digitais em português de Portugal para quem quer criar uma renda extra online sem saber programar: criar sites simples e vendê-los a negócios locais, e criar e vender infoprodutos. Os guias são lidos no próprio site, depois de comprados.
+
+Criado por Daniela Marinho. Ganhos apresentados no site são estimativas e não garantias. Para cobrar por serviços em Portugal é preciso ter atividade aberta nas Finanças.
+
+## Secções principais
+
+- [Início]({SITE}/): quem é a Dani e um questionário que indica por onde começar
+- [Sites]({SITE}/sites/): aprender a criar sites de página única e vendê-los a negócios locais
+- [Produtos]({SITE}/produtos/): guias para criar e vender produtos digitais
+- [Clube]({SITE}/clube/): comunidade por subscrição mensal, com chat
+- [Blogue]({SITE}/blogue/): artigos gratuitos
+
+## Guias de sites
+
+{prod('sites')}
+- [{PACK['title']}]({SITE}/pacote/{PACK['slug']}/): os guias de sites juntos com desconto. Preço: {eur(PACK['price'])}.
+
+## Produtos digitais
+
+{prod('produtos')}
+
+## Artigos
+
+{arts}
+
+## Informação legal
+
+- [Termos]({SITE}/termos/)
+- [Privacidade]({SITE}/privacidade/)
+- [Cookies]({SITE}/cookies/)
+"""
+    open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(txt)
+
 def sql():
     q = lambda v: "'" + str(v).replace("'", "''") + "'"
     rows = ',\n'.join(f"  ({q(p['slug'])}, {q(p['title'])}, {q(p['sub'])}, {p['price']}, 'produto', {str(p['free']).lower()}, {i*10})" for i, p in enumerate(P))
@@ -384,6 +422,7 @@ insert into public.bundle_items (bundle_slug, product_slug) values {its};
 
 if __name__ == '__main__':
     sql()
+    llms()
     home(); sites(); produtos(); clube()
     for p in P:
         produto(p)
