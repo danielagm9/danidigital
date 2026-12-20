@@ -1,0 +1,10 @@
+{
+  // Configuração da Cloudflare: o site é servido como ficheiros estáticos
+  "name": "danidigital",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
