@@ -151,12 +151,17 @@ async function reader(user) {
     const toc = $('#toc'), N = hs.length;
     toc.innerHTML = `<div class="toc-btn" aria-live="polite"><span class="n">1/${N}</span><span class="t"></span></div><i class="bar"></i>`;
     const btn = $('.toc-btn', toc), bar = $('.bar', toc);
+    const hd = $('header.top') || $('.top');
+    const H = () => (hd ? hd.getBoundingClientRect().height : 66);
+    const fit = () => { toc.style.top = Math.round(H()) + 'px'; $$('#ct h2').forEach((h) => { h.style.scrollMarginTop = (H() + 70) + 'px'; }); };
+    fit(); addEventListener('resize', fit);
     let cur = -1;
     const spy = () => {
+      const lim = H() + toc.offsetHeight + 20;
       let k = 0;
-      hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) k = i; });
+      hs.forEach((h, i) => { if (h.getBoundingClientRect().top < lim) k = i; });
       const ct = $('#ct').getBoundingClientRect();
-      const pc = Math.min(100, Math.max(0, (160 - ct.top) / ct.height * 100));
+      const pc = Math.min(100, Math.max(0, (lim - ct.top) / ct.height * 100));
       bar.style.width = pc + '%';
       $('.n', btn).style.setProperty('--p', pc + '%');
       if (k === cur) return; cur = k;
