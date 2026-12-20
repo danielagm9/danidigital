@@ -11,7 +11,7 @@ export default {
     try {
       if (url.pathname === '/api/checkout' && req.method === 'POST') return await checkout(req, env, url);
       if (url.pathname === '/api/stripe-webhook' && req.method === 'POST') return await webhook(req, env);
-      if (url.pathname === '/api/estado') return json({ servidor: 'ok', stripe: !!env.STRIPE_SECRET_KEY, stripe_teste: String(env.STRIPE_SECRET_KEY || '').startsWith('sk_test_'), webhook: !!env.STRIPE_WEBHOOK_SECRET, supabase: !!env.SUPABASE_SERVICE_KEY });
+      if (url.pathname === '/api/estado') return json({ servidor: 'ok', stripe: !!env.STRIPE_SECRET_KEY, stripe_teste: String(env.STRIPE_SECRET_KEY || '').trim().startsWith('sk_test_'), stripe_tipo: (String(env.STRIPE_SECRET_KEY || '').trim().match(/^(sk|pk|rk|whsec)_(test|live)?_?/) || ['outro'])[0], supabase_tipo: (String(env.SUPABASE_SERVICE_KEY || '').trim().match(/^sb_(secret|publishable)_/) || [env.SUPABASE_SERVICE_KEY ? 'outro' : 'nenhum'])[0], webhook: !!env.STRIPE_WEBHOOK_SECRET, supabase: !!env.SUPABASE_SERVICE_KEY });
       if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
       return env.ASSETS.fetch(req);
     } catch (e) {
@@ -32,7 +32,7 @@ async function getUser(req, env) {
 function admin(env, path, init = {}) {
   return fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
-    headers: { apikey: env.SUPABASE_SERVICE_KEY, 'content-type': 'application/json', ...(init.headers || {}) },
+    headers: { apikey: String(env.SUPABASE_SERVICE_KEY).trim(), 'content-type': 'application/json', ...(init.headers || {}) },
   });
 }
 
@@ -49,7 +49,7 @@ function form(obj, prefix = '', out = new URLSearchParams()) {
 async function stripe(env, path, body) {
   const r = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: 'POST',
-    headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, 'content-type': 'application/x-www-form-urlencoded' },
+    headers: { authorization: `Bearer ${String(env.STRIPE_SECRET_KEY).trim()}`, 'content-type': 'application/x-www-form-urlencoded' },
     body: form(body),
   });
   const data = await r.json();
@@ -112,7 +112,7 @@ async function validSignature(payload, header, secret) {
   const parts = Object.fromEntries(header.split(',').map((x) => x.split('=')));
   const t = parts.t, v1 = header.split(',').filter((x) => x.startsWith('v1=')).map((x) => x.slice(3));
   if (!t || !v1.length || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret.trim()), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${t}.${payload}`));
   const hex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
   return v1.some((x) => x.length === hex.length && timingSafe(x, hex));
